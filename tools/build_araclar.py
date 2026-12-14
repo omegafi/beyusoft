@@ -281,7 +281,7 @@ def main():
     # İndeks sayfasında "Diğer araçlar" yerine tüm araçlar listelenir (page() index slug'ını dışlamaz, hepsi görünür)
     if dom:
         today = datetime.date.today().isoformat()
-        urls = [f"{dom}/", f"{dom}/habitom/", f"{dom}/daysgo/", f"{dom}/tartio/", f"{dom}/araclar/"] + [f"{dom}/araclar/{p['slug']}.html" for p in PAGES]
+        urls = [f"{dom}/", f"{dom}/habitom/", f"{dom}/daysgo/", f"{dom}/araclar/"] + [f"{dom}/araclar/{p['slug']}.html" for p in PAGES]
         (ROOT / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
             "".join(f"  <url><loc>{u}</loc><lastmod>{today}</lastmod></url>\n" for u in urls) + "</urlset>\n", encoding="utf-8")
         (ROOT / "robots.txt").write_text(f"User-agent: *\nAllow: /\n\nSitemap: {dom}/sitemap.xml\n", encoding="utf-8")

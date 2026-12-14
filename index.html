@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="google-site-verification" content="1rM_CCE0vC4mkd00aQc2Y67yWn4fCe1cIZpMp-7rPWA">
-<title>Beyusoft · Habitom, DaysGo ve Tartio, iPhone uygulamaları</title>
-<meta name="description" content="Habitom ile alışkanlıklarını her gün işaretle, DaysGo ile önemli günlere kalan süreyi say. Ekranları ve widget'ları tek tek gez. Tartio yakında.">
+<title>Beyusoft · Habitom ve DaysGo, iPhone uygulamaları</title>
+<meta name="description" content="Habitom ile alışkanlıklarını her gün işaretle, DaysGo ile önemli günlere kalan süreyi say. Ekranları ve widget'ları tek tek gez.">
 <meta property="og:title" content="Beyusoft: Habitom ve DaysGo">
 <meta property="og:site_name" content="Beyusoft">
 <meta property="og:description" content="Her günün tikini Habitom tutar, önemli günlere kalan süreyi DaysGo sayar.">
@@ -36,9 +36,8 @@
   :root:not([data-theme="dark"]){color-scheme:light;--bg:#f4f5f2;--ink:#0f1210;--muted:#5c6259;--chip:#fff;--chip-line:#dfe3dc;--chip-on:#e9ece6;--glow:rgba(58,178,76,.30);--shadow:rgba(20,30,20,.38);--frame:#1c1e21;--frame-line:#c9cdc6}
 }
 :root[data-theme="light"]{color-scheme:light;--bg:#f4f5f2;--ink:#0f1210;--muted:#5c6259;--chip:#fff;--chip-line:#dfe3dc;--chip-on:#e9ece6;--glow:rgba(58,178,76,.30);--shadow:rgba(20,30,20,.38);--frame:#1c1e21;--frame-line:#c9cdc6}
-/* DaysGo vurgusu temanın yazı rengidir; Tartio uygulamanın moru */
+/* DaysGo vurgusu temanın yazı rengidir */
 body[data-app="daysgo"]{--accent:var(--ink);--on-accent:var(--bg);--glow:rgba(127,127,127,.30)}
-body[data-app="tartio"]{--accent:#8a66c4;--on-accent:#fff;--glow:rgba(138,102,196,.40)}
 
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
@@ -84,7 +83,7 @@ a{color:inherit}
 .hms{display:flex;gap:18px;margin-top:12px}
 .hms span{display:flex;flex-direction:column;font:800 clamp(30px,8vw,44px)/1 var(--display);font-variant-numeric:tabular-nums;color:var(--ink)}
 .hms small{font:600 12px/1.4 var(--text);color:var(--muted);margin-top:4px}
-/* Tartio: halka, uygulamadaki kalori halkası gibi */
+/* Halka sayaç */
 .ringbox{display:flex;align-items:center;gap:18px}
 .ring{position:relative;width:clamp(170px,44vw,220px);aspect-ratio:1;flex:none}
 .ring svg{width:100%;height:100%;transform:rotate(-90deg)}
@@ -101,7 +100,6 @@ a{color:inherit}
 .plan{display:block;font-size:14px;color:var(--muted);margin-top:10px;max-width:38ch}
 .more-app{display:inline-block;margin-top:12px;font-weight:700;font-size:15px;color:var(--ink);text-underline-offset:3px}
 .notice{display:none;margin:0 0 14px;padding:10px 14px;border-radius:14px;background:rgba(138,102,196,.14);color:var(--ink);font-size:14.5px;line-height:1.4;max-width:40ch}
-body[data-app="tartio"] .notice{display:block}
 .notice b{color:#8a66c4}
 
 /* Özellik çipleri */
@@ -126,7 +124,6 @@ body[data-app="tartio"] .notice{display:block}
 .track img{flex:0 0 100%;width:100%;height:100%;object-fit:cover;pointer-events:none;-webkit-user-drag:none}
 .view.swap{opacity:0}
 .badge{position:absolute;top:-13px;left:50%;transform:translateX(-50%);z-index:2;display:none;white-space:nowrap;font:700 12.5px/1 var(--text);padding:8px 12px;border-radius:99px;background:#8a66c4;color:#fff;box-shadow:0 6px 16px rgba(0,0,0,.3)}
-body[data-app="tartio"] .badge{display:block}
 .controls{display:grid;grid-template-columns:44px 1fr 44px;align-items:center;gap:6px;margin-top:18px}
 .step{appearance:none;width:44px;height:44px;border-radius:50%;border:1px solid var(--chip-line);background:var(--chip);color:var(--ink);font-size:20px;line-height:1;cursor:pointer}
 .dots{display:flex;justify-content:center;align-items:center;gap:4px;min-height:28px}
@@ -224,7 +221,6 @@ dialog.sheet .x{position:absolute;top:14px;right:14px;z-index:2;background:var(-
     <div class="apps" role="group" aria-label="Uygulama">
       <button type="button" aria-pressed="true" data-app="habitom"><img src="assets/habitom-icon.png" alt="">Habitom</button>
       <button type="button" aria-pressed="false" data-app="daysgo"><img src="assets/daysgo-icon.png" alt="">DaysGo</button>
-      <button type="button" aria-pressed="false" data-app="tartio"><img src="assets/tartio-icon.png" alt="">Tartio<span class="soon-tag">Yakında</span></button>
     </div>
     <button type="button" class="theme" id="theme" aria-label="Temayı değiştir">
       <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="currentColor"/><g stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 1.5v2.5M12 20v2.5M1.5 12H4M20 12h2.5M4.6 4.6l1.8 1.8M17.6 17.6l1.8 1.8M4.6 19.4l1.8-1.8M17.6 6.4l1.8-1.8"/></g></svg>
@@ -235,7 +231,6 @@ dialog.sheet .x{position:absolute;top:14px;right:14px;z-index:2;background:var(-
   <div class="hero">
     <section class="intro">
       <div class="counter" id="counter"></div>
-      <p class="notice"><b>Henüz yayında değil.</b> Tartio şu an geliştiriliyor; App Store’da yok. Aşağıdaki ekranlar geliştirme sürümünden, demo verisiyle.</p>
       <div aria-live="polite">
         <h1 id="title">Zinciri kırma.</h1>
         <p class="lede" id="lede">Her gün bir tik; tikler yan yana gelince seri.</p>
@@ -313,14 +308,6 @@ dialog.sheet .x{position:absolute;top:14px;right:14px;z-index:2;background:var(-
           <li><a href="araclar/">Ücretsiz gün hesaplama araçları</a></li>
         </ul>
       </section>
-      <section>
-        <h3><img src="assets/tartio-icon.png" alt="">Tartio <small>yakında</small></h3>
-        <ul>
-          <li><a href="tartio/">Tartio sayfası</a></li>
-          <li><a href="legal/tartio-privacy.html">Gizlilik politikası</a></li>
-          <li><a href="legal/tartio-terms.html">Kullanım koşulları</a></li>
-        </ul>
-      </section>
     </div>
     <p class="subs"><b>Abonelikler.</b> Premium ve Pro abonelikleri, dönem bitmeden en az 24 saat önce iptal edilmezse kendiliğinden yenilenir; ücret Apple Kimliği hesabından alınır. Aboneliği iPhone’da Ayarlar → adın → Abonelikler bölümünden yönetebilir ya da iptal edebilirsin. Satın alımları yeni telefonda uygulamanın Ayarlar ekranındaki Satın Alımları Geri Yükle ile geri alırsın.</p>
     <p class="copy">© 2026 Beyusoft · Server Doğan. Apple, App Store, iPhone ve Apple Watch, Apple Inc.’in ticari markalarıdır.</p>
@@ -354,17 +341,6 @@ var APPS={
     allSub:'Gelecek bir güne kalan süreyi ya da geçmiş bir günden bu yana geçeni sayar.',
     all:[["arrows", "Geri ve ileri sayım", "Kalan ya da geçen gün.", "", "daysgo-ileri", "Gelecekteki bir gün için kalan süreyi sayar: bayram, sınav, düğün. Geçmişteki bir günden bu yana geçeni de sayar: sigarayı bıraktığın gün, spora başladığın gün."], ["live", "Saniye saniye", "Gün, saat, dakika, saniye.", "", "daysgo-detay", "Etkinliğe dokununca büyük sayaç açılır; gün, saat, dakika ve saniye canlı akar."], ["star", "Bayramlar kendiliğinden", "Tarih her yıl güncellenir.", "", "daysgo-liste", "Ramazan ve Kurban Bayramı gibi dini bayramların tarihi her yıl kendiliğinden hesaplanır; elle girmen gerekmez."], ["list", "Liste ve ızgara", "İki görünüm.", "", "daysgo-izgara", "Etkinliklerini büyük renkli kartlar ya da iki sütunlu ızgara olarak gör; önemli olanı en üste sabitle."], ["spark", "Etkinlik türleri", "Her türün rengi ve simgesi.", "", "daysgo-turler", "Doğum günü, yıldönümü, sınav, tatil, bayram, toplantı ve daha fazlası; her türün kendi rengi ve simgesi var. Kendi rengini ve simgeni seçmek Pro ile."], ["widget", "Widget’lar", "Farklı boy ve tasarımlar.", "Pro", "daysgo-widget", "Ana ekranda farklı boy ve tasarımlarda widget’lar; uygulamayı açmadan kalan günü görürsün. (Görsel İngilizce sürümden.)"], ["island", "Canlı Etkinlik ve Dinamik Ada", "Kilit ekranında kalan süre.", "Pro", "daysgo-island", "Seçtiğin etkinlik kilit ekranında ve Dinamik Ada’da durur; kalan süre ve ilerleme çubuğu görünür. (Görsel İngilizce sürümden.)"], ["watch", "Apple Watch", "Saatinde de kalan gün.", "", "", "Ücretsiz sürümde saatinde etkinlik listesi; Pro ile etkinlik ayrıntısı ve sabitleme."], ["bell", "Hatırlatıcılar", "Önemli günden önce bildirim.", "Pro", "daysgo-ayarlar", "Etkinlikten bir saat, bir gün ya da bir hafta önce; istersen her gün aynı saatte ya da kendi seçtiğin tarihlerde bildirim."], ["lock", "PIN kilidi", "Uygulamayı şifreyle kilitle.", "Pro", "daysgo-ayarlar", "Ayarlar → Güvenlik’ten uygulamaya şifre koyarsın; etkinliklerini yalnızca sen görürsün."], ["cloud", "Yedekleme ve dışa aktarma", "Yeni telefona taşı.", "Pro", "daysgo-ayarlar", "Etkinliklerini yedekle, yeni telefonda geri yükle ya da dışa aktar."], ["globe", "22 dil", "Türkçe dahil.", "", "", "Uygulama Türkçe dahil 22 dilde; dili uygulamanın içinden değiştirebilirsin."]],
     note:'Pro etiketli özellikler yıllık abonelik ya da ömür boyu satın alma ister.'
-  },
-  tartio:{
-    title:'Öğün, su, kilo. Tek günlükte.',
-    lede:'Ne yediğini, ne kadar su içtiğini ve kilonu kaydet; haftalar içinde nasıl değiştiğini gör.',
-    href:'', cta:'Yakında App Store’da',
-    plan:'Çıkış tarihi ve fiyat henüz belli değil.',
-    f:[{"c": "Bugün", "i": "scale", "h": "Kilonun yolculuğu, tek bakışta.", "d": "Son yedi günün tartıları, başlangıç ve hedef; günün kalori, protein, su ve orucu.", "s": [["tartio-bugun", "Tartio Bugün ekranı: 75,2 kg, son 7 günde eksi 1 kg, hedef 68 kg"], ["tartio-ozet", "Günün özeti: 1.462 / 1.800 kcal, 2,5 litre su, oruç, vücut kitle indeksi"]]}, {"c": "Hızlı ekle", "i": "camera", "h": "Tabağını çek, kalorisini gör.", "d": "Kilo, su, öğün; barkod okut ya da fotoğraftan kalori tahmini al.", "s": [["tartio-ekle", "Ne eklemek istersin: Kilo, Su, AI ile tara, Öğün, Barkod, Fotoğraftan kalori"]]}, {"c": "Günlük", "i": "meal", "h": "Ne yedin, ne içtin?", "d": "Her gün öğün, su ve kilo kayıtları; kalori, protein ve su halkaları.", "s": [["tartio-gunluk", "Günlük: akşam yemeği 612 kcal, öğle 503 kcal, 9 bardak su"]]}, {"c": "Oruç ve VKİ", "i": "timer", "h": "Oruç saatin cebinde.", "d": "16:8 gibi planlar, kalan süre; boy ve kilodan bilgi amaçlı VKİ.", "s": [["tartio-oruc", "Oruç devam ediyor: 05:42, 16:8 planı"], ["tartio-vki", "Vücut kitle indeksi 27,3"]]}, {"c": "İlerleme", "i": "chart", "h": "Tartının değil, trendin peşinde.", "d": "Günlük dalgalanma yerine yumuşatılmış trend; hedefe tahmini tarih.", "s": [["tartio-ilerleme", "Kilo trendi: bir ayda 2,1 kg düşüş"], ["tartio-beslenme", "Beslenme: günlük ortalama 1.534 kcal, hedefin yüzde 85’i", "tartio-beslenme-koyu"]]}],
-    allTitle:'Tartio’da neler olacak?',
-    allSub:'Geliştirme sürümünde çalışan özellikler. Yayın öncesinde değişebilir.',
-    all:[["scale", "Kilo ve hedef", "Başlangıç, hedef, kalan.", "", "tartio-bugun", "Tartını kaydet; son yedi gün bir yolda işaretlenir. Başlangıç ve hedef kilo hep görünür."], ["chart", "Trend ve tahmin", "Dalgalanma değil eğilim.", "", "tartio-ilerleme", "Günlük iniş çıkışlar yerine yumuşatılmış trend çizgisi; haftalık hız ve hedefe tahmini tarih."], ["meal", "Öğün günlüğü", "Kalori, protein, makrolar.", "", "tartio-gunluk", "Kahvaltı, öğle, akşam ve ara öğünler; kalori, protein, karbonhidrat ve yağ. Kendi yiyeceklerini ve favorilerini kaydedersin."], ["camera", "Fotoğraftan kalori tahmini", "Tabağını çek, kontrol et.", "", "tartio-ekle", "Tabağının fotoğrafını çek ya da galeriden seç; tahmini kalori ve porsiyonu kontrol edip kaydet. Sonuç bir tahmindir."], ["barcode", "Barkod okut", "Paketli ürünler.", "", "tartio-ekle", "Paketli ürünün barkodunu okut; besin değerleri Open Food Facts’ten gelir. Bu aramada yalnızca barkod numarası gönderilir; ayarlardan kapatabilirsin."], ["drop", "Su takibi", "Bardak bardak.", "", "tartio-ozet", "Tek dokunuşla 250 ml; günlük hedef, bardak boyu ve geçmiş."], ["timer", "Oruç zamanlayıcısı", "16:8 gibi planlar.", "", "tartio-oruc", "Aralıklı oruç planını seç, başlat; geçen ve kalan süre, başlangıç ve bitiş saati, geçmiş oturumlar."], ["today", "Vücut kitle indeksi", "Bilgi amaçlı.", "", "tartio-vki", "Boy ve kilodan hesaplanır; yalnızca bilgi amaçlıdır, tanı yerine geçmez."], ["export", "Dışa aktarma", "CSV dosyası.", "", "", "Bütün kayıtlarını CSV dosyası olarak dışa aktarabilirsin."], ["lock", "Kayıtlar iPhone’unda", "Hesap yok.", "", "", "Hesap açman gerekmez; kayıtların bu cihazda saklanır."]],
-    note:'Tartio bilgi amaçlıdır; tıbbi tavsiye, tanı ya da tedavi yerine geçmez.'
   }
 };
 
@@ -494,14 +470,6 @@ var COUNTERS={
     roll(box.querySelector('.num'),L.days,365,1200);
     var h=box.querySelector('.h'),m=box.querySelector('.m'),s=box.querySelector('.s'),n=box.querySelector('.num');
     timers.push(setInterval(function(){var X=left();h.textContent=pad(X.h);m.textContent=pad(X.m);s.textContent=pad(X.s);if(+n.textContent!==X.days&&!n.dataset.rolling)n.textContent=X.days},1000));
-  },
-  tartio:function(box,L){
-    var r=44,c=2*Math.PI*r;
-    box.innerHTML='<div class="ringbox"><div class="ring"><svg viewBox="0 0 100 100" aria-hidden="true"><circle class="bg" cx="50" cy="50" r="'+r+'"/><circle class="fg" cx="50" cy="50" r="'+r+'" stroke-dasharray="'+c+'" stroke-dashoffset="'+c+'"/></svg><span class="num">'+L.dayCeil+'</span></div>'+
-      '<p class="c-label"><b>gün sonra '+nextYear+'.</b> Halka, yılın geride kalan kısmı.</p></div>';
-    roll(box.querySelector('.num'),L.dayCeil,365,1200);
-    var fg=box.querySelector('.fg');
-    requestAnimationFrame(function(){requestAnimationFrame(function(){fg.style.strokeDashoffset=c*(1-L.frac)})});
   }
 };
 function runCounter(app){
@@ -515,7 +483,7 @@ function load(app){
   var a=APPS[app]; cur.app=app;
   document.body.dataset.app=app;
   set('title',a.title); set('lede',a.lede); set('cta-text',a.cta); set('plan',a.plan);
-  var more=document.getElementById('more-app'); more.href=app+'/'; more.textContent=(app==='tartio'?'Tartio’da neler olacak':({habitom:'Habitom’un',daysgo:'DaysGo’nun'})[app]+' bütün özellikleri')+' →';
+  var more=document.getElementById('more-app'); more.href=app+'/'; more.textContent=(({habitom:'Habitom’un',daysgo:'DaysGo’nun'})[app]+' bütün özellikleri')+' →';
   var cta=document.getElementById('cta');
   if(a.href){cta.href=a.href;cta.classList.remove('soon');cta.removeAttribute('aria-disabled');cta.removeAttribute('tabindex')}
   else{cta.removeAttribute('href');cta.classList.add('soon');cta.setAttribute('aria-disabled','true')}

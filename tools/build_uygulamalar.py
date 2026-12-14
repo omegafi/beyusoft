@@ -1,5 +1,8 @@
 #!/usr/bin/env python3
-"""Her uygulama için arama motorunun okuyabileceği ayrı sayfa üretir: habitom/, daysgo/, tartio/.
+"""Her uygulama için arama motorunun okuyabileceği ayrı sayfa üretir: habitom/, daysgo/.
+
+Tartio yayına girene kadar sitede yok. Geri eklemek için: META'ya tartio girdisi, ana sayfaya
+APPS.tartio ve legal/tartio-*.html (hepsi commit 9b04def'te duruyor).
 
 Veri tek yerde: ana sayfadaki (index.html) ICONS ve APPS nesneleri. Ana sayfada bir metin
 değişince bu betiği yeniden çalıştır:
@@ -26,14 +29,136 @@ META = {
         desc="DaysGo bayrama, doğum gününe, sınava kalan günü saniyesine kadar sayar; geçen günü de tutar. Widget, Dinamik Ada ve Apple Watch. Ücretsiz başla.",
         category="UtilitiesApplication",
         legal=("daysgo-privacy", "daysgo-terms"), mail="support@serverdogan.com"),
-    "tartio": dict(
-        name="Tartio", store_id="", color="#8a66c4", on="#fff",
-        title="Tartio: kilo, öğün, su ve oruç takibi (yakında, iPhone)",
-        desc="Tartio kilo, öğün, su ve aralıklı oruç kaydını tek günlükte toplar; trend çizgisi ve hedef tahmini gösterir. Henüz geliştiriliyor, yakında App Store’da.",
-        category="HealthApplication",
-        legal=("tartio-privacy", "tartio-terms"), mail=""),
 }
 APPLE = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.37 12.6c-.02-2.2 1.8-3.26 1.88-3.31-1.02-1.5-2.62-1.7-3.19-1.72-1.36-.14-2.65.8-3.34.8-.69 0-1.75-.78-2.88-.76-1.48.02-2.85.86-3.61 2.19-1.54 2.67-.39 6.63 1.11 8.8.73 1.06 1.6 2.25 2.75 2.21 1.1-.04 1.52-.71 2.85-.71 1.33 0 1.71.71 2.88.69 1.19-.02 1.94-1.08 2.67-2.14.84-1.23 1.19-2.42 1.21-2.48-.03-.01-2.31-.89-2.33-3.57zM14.18 6.13c.61-.74 1.02-1.76.91-2.78-.88.04-1.94.59-2.57 1.32-.56.65-1.06 1.69-.93 2.69.98.08 1.98-.5 2.59-1.23z"/></svg>'
+
+# Uygulama sayfasına özel ayrıntılı bölümler. Ana sayfadaki kısa anlatımın yerine geçenler SKIP'te.
+# Kaynak: kod taraması (Habitom 0dd7eac, DaysGo 658f377) ve kasadaki Habitom envanteri.
+SKIP = {"habitom": {"Widget", "İstatistik ve kupalar"}, "daysgo": {"Widget ve Dinamik Ada"}}
+Y, N = "✓", "–"
+DETAIL = {
+    "habitom": [
+        dict(id="widgetlar", nav="Widget’lar", label="Ana ekran widget’ları · Pro",
+             h="Uygulamayı açmadan işaretle.",
+             d="Üç widget ailesi var, toplam altı boyut. Her widget’a ayrı bir alışkanlık seçersin; aynı ekranda su, kitap ve yürüyüş yan yana durabilir. Widget üstündeki düğmeler çalışır: dokununca kayıt düşer, uygulama açılmaz.",
+             items=[("Alışkanlık Takvimi · küçük, orta, büyük", "Seçtiğin alışkanlığın haftası ya da ayı. Görünüm modu Otomatik, Haftalık ya da Aylık. Büyük boyutta ay ızgarasının altında toplam, en iyi seri ve mevcut seri."),
+                    ("Düğmeler widget’ın üstünde", "Göreve ✓, sayaca ＋ (son kullandığın adım kadar artar), zamanlayıcıya ▶ ⏸ ↺. Geçmiş bir güne dokunup o günü de işaretleyebilirsin."),
+                    ("Yıllık Takvim · orta, büyük", "GitHub tarzı ızgara. Orta boyutta son 24 hafta, büyükte son 12 ay. Kısmen yapılan günler açık, tamamlananlar dolu ton."),
+                    ("Haftalık Alışkanlıklar · orta", "Üç alışkanlığın haftası alt alta, her birinde “Haftalık: 2/4” gibi hedef. Karelere dokunarak tamamlarsın."),
+                    ("Geçmişe bak", "Widget yalnız bugünü göstermek zorunda değil: “Gösterilecek Tarih” ile 1–4 hafta, 1–6 ay ya da 1–2 yıl önceye bakar.")],
+             shots=[("habitom-widget-buyuk", "Büyük Alışkanlık Takvimi: Su İç, ay görünümü, 6/8 ve ＋ düğmesi", 677, 700, "plain"),
+                    ("habitom-widget", "Orta boy Yıllık Takvim ve haftalık Alışkanlık Takvimi", 600, 1304, ""),
+                    ("habitom-widget-ayar", "Widget ayarı: alışkanlık, görünüm modu, tarih", 600, 600, "plain")]),
+        dict(id="canli-etkinlik", nav="Kilit ekranı", label="Kilit ekranı ve Dinamik Ada · ücretsiz",
+             h="Süren alışkanlık kilit ekranında.",
+             d="Zamanlayıcıyı başlatınca Canlı Etkinlik kendiliğinden açılır. Görev ve sayaç türündeki alışkanlıkları da detay ekranından Dinamik Ada’ya sabitleyebilirsin. Bu özellik ücretsiz sürümde de var.",
+             items=[("Zamanlayıcı", "Kilit ekranında saniye saniye akan süre; geri sayımda son 60 saniye kırmızı. Duraklat, sürdür, sıfırla; süre dolunca “Tamamla”."),
+                    ("Sayaç", "“4/8 bardak” gibi ilerleme ve − / ＋ düğmeleri. Telefonun kilidini açmadan bir bardak daha eklersin."),
+                    ("Görev", "“Henüz yapılmadı” ya da “Tamamlandı ✓”; tek dokunuşla tamamla ya da geri al."),
+                    ("Dinamik Ada", "Küçük halde ilerleme halkası ve süre; dokunup genişletince ad, durum, büyük değer, ilerleme çubuğu ve düğmeler."),
+                    ("27 zamanlayıcı sesi", "Süre dolunca seçtiğin ses çalar; ileri sayımda hedefi aşabilirsin, sayaç durmaz.")],
+             shots=[]),
+        dict(id="istatistikler", nav="İstatistikler", label="İstatistikler · Pro",
+             h="Hangi gün aksıyorsun, hangi hafta iyiydi?",
+             d="İstatistik ekranı altı bölümden oluşur. Bölümlerin sırasını değiştirebilir, istemediğini gizleyebilirsin. Her alışkanlığın detay ekranında ayrıca kendi takvimi ve serisi var.",
+             items=[("Özet", "Bugün, Bu Ay, Aktif Seri ve Toplam Gün dört kutuda."),
+                    ("Haftalık Performans", "Hafta seçersin; yedi gün çubuk grafikte. Haftanın en iyi günü ve önceki haftaya göre gelişim yazar."),
+                    ("Son 30 Gün Trendi", "Her gün bir çubuk. Bir güne dokununca o günün listesi açılır, eksik kalanı orada görürsün."),
+                    ("Yıllık Aktivite Haritası", "Bütün yıl tek ızgarada, yedi ton. Üstünde kaç aktif gün olduğu yazar."),
+                    ("Genel Performans", "Toplam tamamlanan ve planlanan, genel başarı yüzdesi ve en verimli günün."),
+                    ("Karşılaştırma", "Bu hafta geçen haftayla, bu ay geçen ayla yan yana; seri istatistikleri.")],
+             shots=[("habitom-istat-ozet", "Özet ve Haftalık Performans", 600, 1303, ""),
+                    ("habitom-istat-trend", "Son 30 Gün Trendi ve Yıllık Aktivite Haritası", 600, 1303, ""),
+                    ("habitom-istat-genel", "Genel Performans ve Karşılaştırma", 600, 1303, "")]),
+        dict(id="basarilar", nav="Başarılar", label="Başarılar ve puan",
+             h="Her tamamlama puan, her seri rozet.",
+             d="Her tamamlama 10 puan getirir; seri sürdükçe 50 puana kadar bonus eklenir. Yeni bir rozet açılınca konfeti patlar. Puanı ve rozeti ücretsiz sürümde de kazanırsın; rozet listesini ve toplam puanı görmek Pro ile.",
+             items=[("21 rozet, dört grup", "6 seri, 3 hedef, 4 tamamlama ve 8 kupa rozeti. Kazanılmayanlar soluk ve kilitli durur, ne kadar puan getirdiği altında yazar."),
+                    ("Seri rozetleri", "Haftalık Seri’den 100 Gün Seri’ye: 50, 100, 150, 250, 500 ve 1.000 puan."),
+                    ("Kupalar", "Bronz, Gümüş ve Altın Kupa, Yıldız, Elmas, Taç, Roket ve Hedef."),
+                    ("Son kazanılanlar", "Hangi rozeti hangi gün, hangi alışkanlıkla aldığın listede.")],
+             shots=[("habitom-basarilar", "Seri ve kupa rozetleri; kilitliler soluk", 600, 1303, ""),
+                    ("habitom-basarilar-koyu", "Başarılar ekranı, koyu tema", 600, 1304, "")]),
+        dict(id="ucretsiz-pro", nav="Ücretsiz ve Pro", label="Ücretsiz ve Pro",
+             h="Ücretsiz ne var, Pro ne katar?",
+             d="Ücretsiz sürüm süresiz; hesap açmadan kullanırsın. Pro yıllık (7 gün ücretsiz deneme), aylık ya da ömür boyu tek ödeme.",
+             table=[("Aktif alışkanlık", "3", "Sınırsız"),
+                    ("Görev, sayaç ve zamanlayıcı", Y, Y),
+                    ("Seri, hafta / ay / yıl takvimi", Y, Y),
+                    ("110 hazır alışkanlık şablonu", Y, Y),
+                    ("Kilit ekranı ve Dinamik Ada", Y, Y),
+                    ("Sabah, öğle, akşam ve gün sonu bildirimleri", Y, Y),
+                    ("Puan ve rozet kazanma", Y, Y),
+                    ("Ana ekran widget’ları", N, Y),
+                    ("Ayrıntılı istatistikler", N, Y),
+                    ("Rozet listesi ve toplam puan", N, Y),
+                    ("Haftalık, aylık, yıllık gün hedefi; toplam miktar hedefi", N, Y),
+                    ("Alışkanlığa özel hatırlatıcı", N, Y),
+                    ("Arşiv, yedekleme ve dışa aktarma", N, Y),
+                    ("Tema, uygulama ve arka plan rengi", N, Y)]),
+    ],
+    "daysgo": [
+        dict(id="widgetlar", nav="Widget’lar", label="Widget’lar · Pro",
+             h="Ana ekranda, kilit ekranında, saatte.",
+             d="DaysGo’nun beş widget’ı var. Tek etkinlik gösteren widget’ı bir etkinliğe sabitleyebilir ya da “en yakın etkinlik” seçeneğiyle sırası geleni kendiliğinden göstermesini sağlayabilirsin.",
+             items=[("Yaklaşan Etkinlik · küçük, orta", "Tek etkinlik, büyük sayıyla: kaç gün kaldığı ya da kaç gün geçtiği."),
+                    ("Kilit ekranı · yuvarlak, dikdörtgen, satır", "Yuvarlakta kalan süre bir halka olarak dolar; dikdörtgende ad ve gün; satırda saatin üstünde tek cümle."),
+                    ("Yaklaşan Etkinlikler listesi · orta, büyük", "Sıradaki etkinlikler: orta boyutta 3, büyükte 5."),
+                    ("Son Eklenen Etkinlikler · orta, büyük", "En son eklediklerin, kalan günleriyle."),
+                    ("Geçmiş etkinlikler · orta, büyük", "İki ayrı widget: üzerinden en çok gün geçenler (En Eski) ve en son geçenler (En Yeni). Bıraktığın sigaranın, evlilik yıl dönümünün sayacı burada.")],
+             shots=[("daysgo-widget-tr", "Yaklaşan Etkinlikler ve Son Eklenen Etkinlikler widget’ları", 600, 1303, ""),
+                    ("daysgo-ada-widget", "Dinamik Ada ilerleme çubuğuyla, altında widget’lar", 600, 1303, "")]),
+        dict(id="canli-etkinlik", nav="Kilit ekranı", label="Canlı Etkinlik ve Dinamik Ada · Pro",
+             h="Geri sayım kilit ekranında akar.",
+             d="Bir etkinliği Canlı Etkinlik yapınca kalan süre kilit ekranında ve Dinamik Ada’da durur. İlerleme çubuğu güne doğru dolar; telefonun kilidini açmadan kaç gün kaldığını görürsün.",
+             items=[],
+             shots=[("daysgo-kilit-canli", "Kilit ekranında Ramazan Bayramı: 43 gün kaldı", 600, 1303, ""),
+                    ("daysgo-ada-genis", "Dinamik Ada genişletilmiş görünüm", 600, 1303, "")]),
+        dict(id="apple-watch", nav="Apple Watch", label="Apple Watch",
+             h="Bileğinde de sayar.",
+             d="Saat uygulaması etkinlik listeni gösterir. Kadran komplikasyonları yuvarlak, dikdörtgen, satır ve köşe biçiminde; sabitlediğin etkinliği ya da sıradakini gösterir.",
+             items=[("Ücretsiz", "Saatte etkinlik listesi."), ("Pro", "Etkinlik detayı ve kadrana sabitleme.")], shots=[]),
+        dict(id="etkinlikler", nav="Etkinlik ve hatırlatıcı", label="Etkinlik, hatırlatıcı, görünüm",
+             h="Her önemli gün için hazır bir tür.",
+             d="Doğum günü, yıl dönümü, sınav, bayram, tatil, sigarayı bırakma gibi 43 hazır etkinlik türü var; her biri kendi simgesi ve rengiyle gelir.",
+             items=[("Hatırlatıcılar", "1, 3, 6 ve 12 saat; 1 gün, 1 hafta ve 1 ay önce. Ayrıca kendi seçtiğin bir zaman ve her gün hatırlatma. “Varsayılan Hatırlatıcılar” her yeni etkinliğe kendiliğinden eklenir."),
+                    ("Üç görünüm", "Liste, ızgara ve kaydırmalı kartlar. Etkinlik detayında gün, saat, dakika ve saniye ayrı ayrı."),
+                    ("Bayramlar kendiliğinden", "Ramazan ve Kurban Bayramı tarihleri hazır; her yıl kendin aramazsın."),
+                    ("PIN kilidi ve yedek", "Uygulamayı PIN ile kilitle; etkinliklerini yedekle, geri yükle, dışa aktar."),
+                    ("22 dil", "Türkçe dahil 22 dilde kullanılabilir.")], shots=[]),
+        dict(id="ucretsiz-pro", nav="Ücretsiz ve Pro", label="Ücretsiz ve Pro",
+             h="Ücretsiz ne var, Pro ne katar?",
+             d="Ücretsiz sürüm süresiz ve hesap istemez. Pro yıllık ya da ömür boyu tek ödeme.",
+             table=[("Etkinlik sayısı", "1", "Sınırsız"),
+                    ("Geri ve ileri sayım, saniye saniye", Y, Y),
+                    ("Hazır etkinlik türleri ve bayramlar", Y, Y),
+                    ("Apple Watch", "Liste", "Liste, detay ve sabitleme"),
+                    ("Gelişmiş bildirimler (özel, günlük, varsayılan)", N, Y),
+                    ("Özel renk ve simge", N, Y),
+                    ("Widget’lar", N, "Hepsi"),
+                    ("Dinamik Ada ve kilit ekranı", N, Y),
+                    ("PIN kilidi", N, Y),
+                    ("Yedekleme, geri yükleme, dışa aktarma", N, Y)]),
+    ],
+}
+
+
+def detail_html(blocks, pic):
+    out = []
+    for b in blocks:
+        body = ""
+        if b.get("items"):
+            body += '<div class="specs">' + "".join(f"<article><h3>{e(t)}</h3><p>{e(x)}</p></article>" for t, x in b["items"]) + "</div>"
+        if b.get("table"):
+            rows = "".join(f"<tr><th scope=\"row\">{e(r[0])}</th><td>{e(r[1])}</td><td>{e(r[2])}</td></tr>" for r in b["table"])
+            body += f'<div class="tbl"><table><thead><tr><th scope="col">Özellik</th><th scope="col">Ücretsiz</th><th scope="col">Pro</th></tr></thead><tbody>{rows}</tbody></table></div>'
+        if b.get("shots"):
+            figs = "".join(f'<figure class="{s[4]}">{pic(s)}<figcaption>{e(s[1])}</figcaption></figure>' for s in b["shots"])
+            body += f'<div class="dpics n{len(b["shots"])}">{figs}</div>'
+        out.append(f'<section class="detail" id="{b["id"]}"><p class="label">{e(b["label"])}</p><h2>{e(b["h"])}</h2><p class="lead">{e(b["d"])}</p>{body}</section>')
+    jump = '<nav class="jump" aria-label="Bu sayfada">' + "".join(f'<a href="#{b["id"]}">{e(b["nav"])}</a>' for b in blocks) + "</nav>"
+    return jump, "".join(out)
+
 
 CSS = """
 .app-top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:18px 0;flex-wrap:wrap}
@@ -66,6 +191,29 @@ CSS = """
 .all p{font-size:15px;color:var(--muted);margin:0}
 .tag{font-size:12px;font-weight:700;border-radius:999px;padding:2px 8px;background:var(--app);color:var(--on)}
 .note{color:var(--muted);font-size:14px;margin-top:14px}
+.jump{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 8px}
+.jump a{font-size:14px;font-weight:600;text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:6px 12px;color:var(--ink)}
+.detail{padding:38px 0;border-top:1px solid var(--line);scroll-margin-top:12px}
+.detail h2{margin:0 0 8px}
+.detail .label{font-size:14px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;margin:0 0 6px}
+.specs{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin:18px 0 0}
+.specs article{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px 16px}
+.specs h3{font-size:17px;margin:0 0 6px}
+.specs p{font-size:15px;color:var(--muted);margin:0}
+.dpics{display:grid;gap:16px;margin-top:22px;grid-template-columns:repeat(2,minmax(0,1fr));max-width:640px;align-items:start}
+.dpics.n3{grid-template-columns:repeat(3,minmax(0,1fr));max-width:820px}
+.dpics figure{margin:0}
+.dpics figure.plain img{border:0;border-radius:22px;box-shadow:0 18px 40px -24px rgba(0,0,0,.55)}
+.dpics img{display:block;width:100%;height:auto;border-radius:26px;border:5px solid #1c1e21;box-shadow:0 24px 60px -30px rgba(0,0,0,.6)}
+.dpics figcaption{font-size:13px;color:var(--muted);margin-top:8px;line-height:1.35}
+.tbl{overflow-x:auto;margin-top:18px}
+.tbl table{border-collapse:collapse;width:100%;max-width:720px;font-size:15px}
+.tbl th,.tbl td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:left}
+.tbl td{text-align:center;white-space:nowrap}
+.tbl thead th{font-size:13px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+.tbl thead th:not(:first-child){text-align:center}
+.tbl tbody th{font-weight:600}
+@media (max-width:560px){.dpics.n3{grid-template-columns:repeat(2,minmax(0,1fr))}.tbl td{white-space:normal}}
 @media (min-width:760px){
   .hero{grid-template-columns:1.2fr .8fr}
   .feat{grid-template-columns:1fr 1fr}
@@ -91,7 +239,7 @@ def store(m, ct):
 def page(key, a, icons, dom):
     m = META[key]
     url = f"{dom}/{key}/"
-    pic = lambda s, lazy=True: (f'<img src="../assets/shots/{s[0]}.jpg" width="600" height="1304" alt="{e(s[1])}"'
+    pic = lambda s, lazy=True: (f'<img src="../assets/shots/{s[0]}.jpg" width="{s[2] if len(s) > 3 and isinstance(s[2], int) else 600}" height="{s[3] if len(s) > 3 and isinstance(s[3], int) else 1304}" alt="{e(s[1])}"'
                                 + (' loading="lazy" decoding="async"' if lazy else ' fetchpriority="high"') + '>')
     hero_shot = a["f"][0]["s"][0]
     cta = (f'<a class="btn" href="{store(m, "site-" + key)}">{APPLE}{e(a["cta"])}</a>' if m["store_id"]
@@ -100,6 +248,8 @@ def page(key, a, icons, dom):
               'Ekranlar geliştirme sürümünden, demo verisiyle.</p>') if key == "tartio" else ""
     feats = []
     for i, f in enumerate(a["f"]):
+        if f["c"] in SKIP.get(key, ()):
+            continue
         # İlk özelliğin ilk ekranı zaten üstte büyük gösteriliyor; tekrarlama
         shots = (f["s"][1:3] if i == 0 and len(f["s"]) > 1 else f["s"][:2])
         figs = "".join(f"<figure style=\"margin:0\">{pic(s)}<figcaption>{e(s[1])}</figcaption></figure>" for s in shots)
@@ -112,6 +262,7 @@ def page(key, a, icons, dom):
     switch = "".join(
         f'<a href="../{k}/"{" aria-current=\"page\"" if k == key else ""}><img src="../assets/{k}-icon.png" alt="">{META[k]["name"]}</a>'
         for k in META)
+    jump, details = detail_html(DETAIL.get(key, []), pic)
     extra = ""
     if key == "daysgo":
         extra = """<h2>Ücretsiz gün hesaplama araçları</h2><p>Uygulamayı indirmeden hemen hesapla:</p>
@@ -169,7 +320,9 @@ def page(key, a, icons, dom):
   </div>
   <div class="shot">{pic(hero_shot, lazy=False)}</div>
 </section>
+{jump}
 {''.join(feats)}
+{details}
 <h2>{e(a["allTitle"])}</h2>
 <p class="lead" style="margin-bottom:0">{e(a["allSub"])}</p>
 <div class="all">{cards}</div>
@@ -192,11 +345,12 @@ def main():
     ap.add_argument("--domain", required=True, help="https://omegafi.github.io/beyusoft (sonunda / olmadan)")
     dom = ap.parse_args().domain.rstrip("/")
     d = read_apps()
-    for key, a in d["APPS"].items():
+    for key in META:
+        a = d["APPS"][key]
         out = ROOT / key
         out.mkdir(exist_ok=True)
         (out / "index.html").write_text(page(key, a, d["ICONS"], dom), encoding="utf-8")
-    print("yazıldı:", ", ".join(f"{k}/index.html" for k in d["APPS"]))
+    print("yazıldı:", ", ".join(f"{k}/index.html" for k in META))
 
 
 if __name__ == "__main__":
