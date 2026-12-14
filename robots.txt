@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://omegafi.github.io/beyusoft/sitemap.xml

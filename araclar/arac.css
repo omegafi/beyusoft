@@ -1,0 +1,77 @@
+/* Ücretsiz gün araçları: ana sitenin yazı tipi, renkleri ve temasıyla aynı. Dış istek yok. */
+@font-face{font-family:"Bricolage Grotesque";font-style:normal;font-weight:200 800;font-stretch:75% 100%;font-display:swap;src:url(../assets/fonts/bricolage-latin-ext.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"Bricolage Grotesque";font-style:normal;font-weight:200 800;font-stretch:75% 100%;font-display:swap;src:url(../assets/fonts/bricolage-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+:root{--display:"Bricolage Grotesque","Avenir Next Condensed","Avenir Next",system-ui,sans-serif;
+  --text:"Avenir Next","Avenir",-apple-system,system-ui,"Segoe UI",Roboto,sans-serif;
+  color-scheme:dark;--bg:#000;--ink:#fff;--muted:#9a9fa6;--card:#141619;--line:#2a2d32;--field:#0b0c0e}
+@media (prefers-color-scheme:light){
+  :root:not([data-theme="dark"]){color-scheme:light;--bg:#f4f5f2;--ink:#0f1210;--muted:#5c6259;--card:#fff;--line:#dfe3dc;--field:#f4f5f2}
+}
+:root[data-theme="light"]{color-scheme:light;--bg:#f4f5f2;--ink:#0f1210;--muted:#5c6259;--card:#fff;--line:#dfe3dc;--field:#f4f5f2}
+
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.6 var(--text)}
+a{color:inherit}
+.wrap{max-width:760px;margin:0 auto;padding:0 20px}
+
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:18px 0}
+.top a{text-decoration:none;font-weight:600;color:var(--muted)}
+.top a:hover{color:var(--ink)}
+.brand{display:flex;align-items:center;gap:10px;color:var(--ink)!important;font-family:var(--display);font-size:20px;font-weight:700}
+.brand img{width:30px;height:30px;border-radius:8px}
+
+h1{font-family:var(--display);font-stretch:88%;font-weight:800;font-size:clamp(34px,7vw,54px);line-height:1.02;letter-spacing:-.01em;margin:22px 0 12px}
+.lead{color:var(--muted);font-size:19px;margin:0 0 26px;max-width:58ch}
+h2{font-family:var(--display);font-stretch:88%;font-weight:700;font-size:26px;line-height:1.15;margin:44px 0 10px}
+p{margin:0 0 14px}
+
+/* Araç kartı */
+.tool{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:22px}
+.fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}
+label{display:block;font-size:14px;font-weight:600;color:var(--muted);margin-bottom:6px}
+input[type=date],select{width:100%;min-height:48px;font:500 17px var(--text);color:var(--ink);background:var(--field);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+input[type=date]:focus-visible,select:focus-visible,button:focus-visible,a:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.check{display:flex;align-items:center;gap:10px;margin-top:14px;font-size:15px;color:var(--muted)}
+.check input{width:20px;height:20px;accent-color:var(--ink)}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+.pill{font:600 15px var(--text);color:var(--ink);background:var(--field);border:1px solid var(--line);border-radius:999px;padding:9px 16px;cursor:pointer}
+.pill[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+
+/* Sonuç */
+.result{margin-top:20px;padding-top:20px;border-top:1px solid var(--line)}
+.big{font-family:var(--display);font-stretch:75%;font-weight:800;font-size:clamp(64px,16vw,120px);line-height:.95;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.big small{font-size:.32em;font-stretch:88%;font-weight:700;margin-left:.15em}
+.sub{color:var(--muted);margin-top:8px}
+.units{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:16px}
+.units div{background:var(--field);border:1px solid var(--line);border-radius:14px;padding:10px 6px;text-align:center}
+.units b{display:block;font-family:var(--display);font-stretch:75%;font-size:30px;font-weight:800;font-variant-numeric:tabular-nums}
+.units span{font-size:13px;color:var(--muted)}
+.list{list-style:none;margin:16px 0 0;padding:0}
+.list li{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}
+.list li:last-child{border-bottom:0}
+.list li span{color:var(--muted)}
+.list li b{font-variant-numeric:tabular-nums}
+
+/* DaysGo çağrısı: her sayfada indirme ve dürüst ücretsiz/Pro sınırı */
+.cta{display:grid;grid-template-columns:auto 1fr;gap:16px;align-items:center;margin:34px 0 0;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:20px}
+.cta img{width:64px;height:64px;border-radius:15px}
+.cta h3{font-family:var(--display);font-size:21px;margin:0 0 4px}
+.cta p{color:var(--muted);font-size:15px;margin:0}
+.cta .btn{grid-column:1/-1}
+.btn{display:inline-flex;justify-content:center;align-items:center;gap:8px;min-height:50px;padding:0 22px;border-radius:999px;background:var(--ink);color:var(--bg)!important;text-decoration:none;font-weight:700}
+.btn svg{width:18px;height:18px;fill:currentColor}
+.price{font-size:14px;color:var(--muted);margin-top:8px!important}
+
+/* İlgili araçlar */
+.more{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px;margin-top:12px}
+.more a{display:block;text-decoration:none;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px;font-weight:600}
+.more a span{display:block;font-weight:400;font-size:14px;color:var(--muted)}
+.more a:hover{border-color:var(--ink)}
+
+.foot{margin:56px 0 0;padding:24px 0 40px;border-top:1px solid var(--line);font-size:14px;color:var(--muted)}
+.foot a{color:var(--muted)}
+.foot nav{display:flex;flex-wrap:wrap;gap:6px 16px;margin-bottom:10px}
+
+@media (min-width:640px){.cta{grid-template-columns:auto 1fr auto}.cta .btn{grid-column:auto}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
