@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""Ücretsiz gün araçları sayfalarını (araclar/*.html) üretir.
+"""Ücretsiz gün araçları sayfalarını üretir: Türkçe araclar/*.html, İngilizce calculators/*.html.
+İngilizce metinler tools/araclar_en.py içinde; her İngilizce aracın Türkçe karşılığı "tr" alanında.
 
 Kullanım:
   python3 tools/build_araclar.py                         # sayfalar, alan adı olmadan
@@ -9,6 +10,8 @@ Kullanım:
 Sayfa gövdeleri PAGES içinde; ortak üst bilgi, DaysGo çağrısı ve alt bilgi tek yerde.
 """
 import argparse, html, json, pathlib, datetime
+from dil import DOMAIN, redirect_script, alternates, switch_link
+from araclar_en import PAGES_EN, INDEX_EN, UI_EN
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 OUT = ROOT / "araclar"
@@ -200,67 +203,94 @@ INDEX = dict(slug="index", title="Ücretsiz gün hesaplama araçları", h1="Gün
              desc="Kaç gün kaldı, kaç gün geçti? İki tarih arası, yılbaşı, bayram ve doğum günü hesaplayıcıları. Ücretsiz, kayıt yok.",
              lead="Kaç gün kaldı, kaç gün geçti? Hesapla, sonra istersen DaysGo ile iPhone’unda takip et.", ct="site-araclar")
 
+UI_TR = dict(home="Ana sayfa", all="Tüm araçlar", tools="Araçlar", other="Diğer araçlar",
+             cta_h="Önemli günlerini iPhone’unda say",
+             cta_p="DaysGo kalan ve geçen günü saniyesine kadar sayar. Ücretsiz indir: bir etkinlik ücretsiz; widget, kilit ekranı sayacı ve hatırlatıcılar Pro ile.",
+             cta_btn="App Store’dan indir", app_aria="DaysGo uygulaması", icon_alt="DaysGo simgesi",
+             f_home="Habitom ve DaysGo", f_priv="DaysGo gizlilik", f_terms="Kullanım koşulları", f_support="Destek",
+             f_note="Hesaplamalar tarayıcında yapılır; girdiğin tarih hiçbir yere gönderilmez. Bu sayfada reklam, analiz ve izleme aracı yoktur.",
+             f_copy="© 2026 Beyusoft · Server Doğan. Apple ve App Store, Apple Inc.’in ticari markalarıdır.")
 
-def store(ct):
-    return f"https://apps.apple.com/tr/app/id{APP_ID}?ct={ct}"
+LANGS = {
+    "tr": dict(dir="araclar", pages=PAGES, index=INDEX, ui=UI_TR, home="../tr/", locale="tr_TR", cur="TRY", store="tr/"),
+    "en": dict(dir="calculators", pages=PAGES_EN, index=INDEX_EN, ui=UI_EN, home="../", locale="en_US", cur="USD", store=""),
+}
+# Türkçe slug -> İngilizce slug
+TR2EN = {p["tr"]: p["slug"] for p in PAGES_EN + [INDEX_EN]}
 
 
-def page(p, domain):
-    canon = f'<link rel="canonical" href="{domain}/araclar/{"" if p["slug"]=="index" else p["slug"]+".html"}">' if domain else ""
+def fname(slug):
+    return "" if slug == "index" else slug + ".html"
+
+
+def urls(slug, lang):
+    """(en_url, tr_url) bu aracın iki dildeki adresi."""
+    tr_slug = slug if lang == "tr" else next(p["tr"] for p in PAGES_EN + [INDEX_EN] if p["slug"] == slug)
+    en_slug = TR2EN[tr_slug]
+    return f"{DOMAIN}/calculators/{fname(en_slug)}", f"{DOMAIN}/araclar/{fname(tr_slug)}"
+
+
+def page(p, lang):
+    L = LANGS[lang]; u = L["ui"]; e = html.escape
+    en_url, tr_url = urls(p["slug"], lang)
+    url = en_url if lang == "en" else tr_url
+    other = tr_url if lang == "en" else en_url
+    other_rel = other.replace(DOMAIN + "/", "../") or "../"
     ld = {"@context": "https://schema.org", "@type": "WebApplication", "name": p["title"], "description": p["desc"],
-          "applicationCategory": "UtilitiesApplication", "operatingSystem": "Web", "inLanguage": "tr",
-          "offers": {"@type": "Offer", "price": "0", "priceCurrency": "TRY"}}
-    if domain: ld["url"] = f"{domain}/araclar/{p['slug']}.html"
-    others = [q for q in PAGES if q["slug"] != p["slug"]]
-    more = "".join(f'<a href="{q["slug"]}.html">{q["short"]}<span>{q["short_d"]}</span></a>' for q in others)
-    tool = p.get("tool", "")
-    script = f'<script src="arac.js"></script>\n<script>\n{p["script"]}\n</script>' if p.get("script") else ""
-    body = p.get("body", "")
-    e = html.escape
+          "applicationCategory": "UtilitiesApplication", "operatingSystem": "Web", "inLanguage": lang, "url": url,
+          "offers": {"@type": "Offer", "price": "0", "priceCurrency": L["cur"]}}
+    others = [q for q in L["pages"] if q["slug"] != p["slug"]]
+    more = "".join(f'<a href="{q["slug"]}.html">{e(q["short"])}<span>{e(q["short_d"])}</span></a>' for q in others)
+    script = f'<script src="../araclar/arac.js"></script>\n<script>\n{p["script"]}\n</script>' if p.get("script") else ""
+    store = f"https://apps.apple.com/{L['store']}app/id{APP_ID}?ct={p['ct']}"
+    is_index = p["slug"] == "index"
     return f"""<!doctype html>
-<html lang="tr">
+<html lang="{lang}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>{e(p["title"])}</title>
 <meta name="description" content="{e(p["desc"])}">
-{canon}
-<meta property="og:title" content="{e(p["title"])}">
+<link rel="canonical" href="{url}">
+{alternates(en_url, tr_url)}
+{redirect_script(lang, other_rel)}<meta property="og:title" content="{e(p["title"])}">
 <meta property="og:description" content="{e(p["desc"])}">
-<meta property="og:locale" content="tr_TR">
-<meta property="og:image" content="{(domain or "..")}/assets/shots/daysgo-detay.jpg">
+<meta property="og:locale" content="{L["locale"]}">
+<meta property="og:image" content="{DOMAIN}/assets/shots/daysgo-detay.jpg">
 <meta name="apple-itunes-app" content="app-id={APP_ID}">
 <meta name="color-scheme" content="light dark">
 <link rel="icon" href="../assets/daysgo-icon.png">
-<link rel="stylesheet" href="arac.css">
+<link rel="stylesheet" href="../araclar/arac.css">
+<style>.top .lang{{margin-left:auto}}.top .lang+a{{margin-left:14px}}</style>
 <script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>
 </head>
 <body>
 <div class="wrap">
 <header class="top">
-  <a class="brand" href="../index.html"><img src="../assets/daysgo-icon.png" alt="">DaysGo</a>
-  <a href="{'../index.html' if p['slug']=='index' else 'index.html'}">{'Ana sayfa' if p['slug']=='index' else 'Tüm araçlar'}</a>
+  <a class="brand" href="{L["home"]}"><img src="../assets/daysgo-icon.png" alt="">DaysGo</a>
+  {switch_link(lang, other_rel)}
+  <a href="{L["home"] if is_index else "./"}">{u["home"] if is_index else u["all"]}</a>
 </header>
 <main>
 <h1>{e(p["h1"])}</h1>
 <p class="lead">{e(p["lead"])}</p>
-{tool}
-<aside class="cta" aria-label="DaysGo uygulaması">
-  <img src="../assets/daysgo-icon.png" alt="DaysGo simgesi" width="64" height="64">
+{p.get("tool", "")}
+<aside class="cta" aria-label="{u["app_aria"]}">
+  <img src="../assets/daysgo-icon.png" alt="{u["icon_alt"]}" width="64" height="64">
   <div>
-    <h3>Önemli günlerini iPhone’unda say</h3>
-    <p>DaysGo kalan ve geçen günü saniyesine kadar sayar; bayram tarihleri kendiliğinden gelir. Ücretsiz indir: bir etkinlik ücretsiz; widget, kilit ekranı sayacı ve hatırlatıcılar Pro ile.</p>
+    <h3>{u["cta_h"]}</h3>
+    <p>{u["cta_p"]}</p>
   </div>
-  <a class="btn" href="{store(p['ct'])}">{APPLE_SVG}App Store’dan indir</a>
+  <a class="btn" href="{store}">{APPLE_SVG}{u["cta_btn"]}</a>
 </aside>
-{body}
-<h2>{'Araçlar' if p['slug']=='index' else 'Diğer araçlar'}</h2>
+{p.get("body", "")}
+<h2>{u["tools"] if is_index else u["other"]}</h2>
 <div class="more">{more}</div>
 </main>
 <footer class="foot">
-  <nav><a href="../index.html">Habitom ve DaysGo</a><a href="../legal/daysgo-privacy.html">DaysGo gizlilik</a><a href="../legal/daysgo-terms.html">Kullanım koşulları</a><a href="../legal/support.html">Destek</a></nav>
-  <p>Hesaplamalar tarayıcında yapılır; girdiğin tarih hiçbir yere gönderilmez. Bu sayfada reklam, analiz ve izleme aracı yoktur.</p>
-  <p>© 2026 Beyusoft · Server Doğan. Apple ve App Store, Apple Inc.’in ticari markalarıdır.</p>
+  <nav><a href="{L["home"]}">{u["f_home"]}</a><a href="../legal/daysgo-privacy.html">{u["f_priv"]}</a><a href="../legal/daysgo-terms.html">{u["f_terms"]}</a><a href="../legal/support.html">{u["f_support"]}</a></nav>
+  <p>{u["f_note"]}</p>
+  <p>{u["f_copy"]}</p>
 </footer>
 </div>
 {script}
@@ -269,23 +299,33 @@ def page(p, domain):
 """
 
 
+def sitemap():
+    """Her sayfa iki dildeki karşılığıyla (hreflang) listelenir."""
+    pairs = [(f"{DOMAIN}/", f"{DOMAIN}/tr/"), (f"{DOMAIN}/habitom/", f"{DOMAIN}/tr/habitom/"),
+             (f"{DOMAIN}/daysgo/", f"{DOMAIN}/tr/daysgo/")]
+    pairs += [urls(p["slug"], "en") for p in [INDEX_EN] + PAGES_EN]
+    today = datetime.date.today().isoformat()
+    out = []
+    for en, tr in pairs:
+        alt = (f'<xhtml:link rel="alternate" hreflang="en" href="{en}"/><xhtml:link rel="alternate" hreflang="tr" href="{tr}"/>'
+               f'<xhtml:link rel="alternate" hreflang="x-default" href="{en}"/>')
+        for u in (en, tr):
+            out.append(f"  <url><loc>{u}</loc><lastmod>{today}</lastmod>{alt}</url>\n")
+    (ROOT / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n'
+                                      + "".join(out) + "</urlset>\n", encoding="utf-8")
+    (ROOT / "robots.txt").write_text(f"User-agent: *\nAllow: /\n\nSitemap: {DOMAIN}/sitemap.xml\n", encoding="utf-8")
+    return len(out)
+
+
 def main():
-    ap = argparse.ArgumentParser()
-    ap.add_argument("--domain", help="https://ornek.com (sonunda / olmadan)")
-    a = ap.parse_args()
-    dom = (a.domain or "").rstrip("/")
-    OUT.mkdir(exist_ok=True)
-    idx = dict(INDEX, body="")
-    for p in PAGES + [idx]:
-        (OUT / f"{p['slug']}.html").write_text(page(p, dom), encoding="utf-8")
-    # İndeks sayfasında "Diğer araçlar" yerine tüm araçlar listelenir (page() index slug'ını dışlamaz, hepsi görünür)
-    if dom:
-        today = datetime.date.today().isoformat()
-        urls = [f"{dom}/", f"{dom}/habitom/", f"{dom}/daysgo/", f"{dom}/araclar/"] + [f"{dom}/araclar/{p['slug']}.html" for p in PAGES]
-        (ROOT / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
-            "".join(f"  <url><loc>{u}</loc><lastmod>{today}</lastmod></url>\n" for u in urls) + "</urlset>\n", encoding="utf-8")
-        (ROOT / "robots.txt").write_text(f"User-agent: *\nAllow: /\n\nSitemap: {dom}/sitemap.xml\n", encoding="utf-8")
-    print("yazıldı:", ", ".join(p["slug"] for p in PAGES + [idx]), "| sitemap:", "evet" if dom else "hayır (--domain yok)")
+    done = []
+    for lang, L in LANGS.items():
+        out = ROOT / L["dir"]
+        out.mkdir(exist_ok=True)
+        for p in L["pages"] + [dict(L["index"], body="")]:
+            (out / f"{p['slug']}.html").write_text(page(p, lang), encoding="utf-8")
+            done.append(f"{L['dir']}/{p['slug']}.html")
+    print("yazıldı:", ", ".join(done), "| sitemap:", sitemap(), "adres")
 
 
 if __name__ == "__main__":

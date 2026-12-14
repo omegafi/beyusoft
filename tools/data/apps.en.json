@@ -1,0 +1,64 @@
+{
+ "habitom": {
+  "title": "Don’t break the chain.",
+  "lede": "One check a day. Line the checks up and you have a streak.",
+  "href": "https://apps.apple.com/app/id6761863172?ct=site-home-en",
+  "cta": "Download Habitom on the App Store",
+  "plan": "Free: 3 habits with streak tracking. Unlimited habits, widgets, reminders, detailed stats and backups with Premium.",
+  "f": [
+   {"c": "Today", "i": "today", "h": "What’s on today?", "d": "One tap, a count or a timer: 8 glasses of water, 20 pages, a 30-minute run.", "s": [["habitom-bugun", "Today screen with the day’s habits", "habitom-bugun-koyu"], ["habitom-bugun-tamam", "End of the day: every habit checked"]]},
+   {"c": "Calendar and streaks", "i": "cal", "h": "Gaps stand out right away.", "d": "Week, month and year views. Days in a row link into a chain, and your best streak is never erased.", "s": [["habitom-zincir", "Monthly chain for one habit with its current streak"], ["habitom-haftalik", "Weekly view: seven days of every habit"], ["habitom-yillik", "Yearly heat map"], ["habitom-aylik-hedef", "Monthly total goal, completed"]]},
+   {"c": "Widgets", "i": "widget", "h": "Check it from the Home Screen.", "d": "Weekly, monthly and yearly calendars, without opening the app.", "s": [["habitom-widget", "Habitom widgets on the Home Screen: Yearly Calendar and a weekly Habit Calendar"]]},
+   {"c": "Timer", "i": "timer", "h": "The check lands when time is up.", "d": "Study, meditation, focus: the ring fills and the time also runs in the Dynamic Island.", "s": [["habitom-zamanlayici", "Meditation timer in progress"]]},
+   {"c": "Ready-made habits", "i": "spark", "h": "No need to think what to add.", "d": "More than 100 ready-made habits, each with a goal and an icon.", "s": [["habitom-sablonlar", "Ready-made habits: drink water, exercise, read"]]},
+   {"c": "Stats and trophies", "i": "chart", "h": "41 days in a row.", "d": "Streaks, weekly bars, a chart for every habit; points and trophies.", "s": [["habitom-istatistik", "Statistics: active streak and this month’s rate"], ["habitom-basarilar-koyu", "Achievements: points and trophies"], ["habitom-detay", "Habit detail: chart of the last 30 days"]]}
+  ],
+  "allTitle": "What’s in Habitom?",
+  "allSub": "It breaks a habit into small, visible steps: a tap, a number or a few minutes.",
+  "all": [
+   ["today", "Three ways to track", "Task, counter and timer.", "", "habitom-turler", "Pick the type when you add a habit. A task is done with one tap. A counter counts an amount such as glasses, pages or reps. A timer keeps the time you set. Goal, unit, icon and color are on the same screen."],
+   ["spark", "100+ ready-made habits", "Comes with a goal and an icon.", "", "habitom-sablonlar", "Drink water, read, exercise, pray, study and more, each with a goal, unit and icon. Add one as it is or change it first."],
+   ["flame", "Streak tracking", "Your best streak stays even if you slip.", "", "habitom-zincir", "Days you complete in a row link together on the calendar. Total days, best streak and current streak are shown below. Miss a day and your best streak is still there."],
+   ["cal", "Week, month, year", "Calendars and a yearly heat map.", "", "habitom-yillik", "The weekly view puts seven days of every habit side by side. The monthly view gives each habit a calendar in its own color. The yearly heat map shows the whole year on one screen."],
+   ["timer", "Timer and Dynamic Island", "The time runs on the Lock Screen too.", "", "habitom-zamanlayici", "Start a timed habit and the ring begins to fill. Leave the app and the time still shows on the Lock Screen and in the Dynamic Island; when it is up, the habit is completed and you get a notification."],
+   ["widget", "Widgets", "Calendars on the Home Screen.", "Premium", "habitom-widget", "Weekly, monthly and yearly calendar widgets. See what you did and what you skipped today without opening the app."],
+   ["bell", "Reminders", "A separate time for each habit.", "Premium", "habitom-hatirlatici", "Set a time for each habit. There are also morning, noon, evening and end-of-day reminders, with a message you write yourself."],
+   ["chart", "Detailed statistics", "Success rate and charts.", "Premium", "habitom-istatistik", "Active streak, this month’s success rate, which weekday goes best. Every habit has its own chart and history."],
+   ["trophy", "Points and trophies", "Streaks earn points.", "Premium", "habitom-basarilar-koyu", "Completed days and streaks earn points; trophies unlock at set milestones."],
+   ["cloud", "Backups", "Move to a new phone.", "Premium", "", "Your records stay only on your phone. Make a backup and restore it on a new phone to bring your habits and history along."],
+   ["moon", "Light and dark", "Follows your system setting.", "", "habitom-bugun-koyu", "The app follows your iPhone’s light or dark setting, and so do the widgets."],
+   ["lock", "No account, no tracking", "Your records stay on your iPhone.", "", "", "You don’t need an account. Everything you enter is stored only on your iPhone; there are no ads, analytics or tracking tools."]
+  ],
+  "note": "Features marked Premium need a subscription or a one-time purchase."
+ },
+ "daysgo": {
+  "title": "How many days left?",
+  "lede": "Until the holiday, the anniversary, the exam. Or the days since something began.",
+  "href": "https://apps.apple.com/app/id6742336109?ct=site-home-en",
+  "cta": "Download DaysGo on the App Store",
+  "plan": "Free: 1 event. Unlimited events, widgets, Dynamic Island, reminders, PIN lock and backups with Pro.",
+  "f": [
+   {"c": "List", "i": "list", "h": "Every big day in its own color.", "d": "Cards or a two-column grid; each event has its color and icon.", "s": [["daysgo-liste", "Colorful event cards", "daysgo-liste-koyu"], ["daysgo-izgara", "Two-column grid"]]},
+   {"c": "Live countdown", "i": "live", "h": "Down to the second.", "d": "Days, hours, minutes, seconds; tap an event to open the big counter.", "s": [["daysgo-detay", "Event detail counting days, hours, minutes and seconds"]]},
+   {"c": "Widgets and Dynamic Island", "i": "island", "h": "See it without opening the app.", "d": "Widgets in several sizes; days left and progress on the Lock Screen.", "s": [["daysgo-widget", "Home Screen widgets"], ["daysgo-island", "Dynamic Island"]]},
+   {"c": "Count down or up", "i": "arrows", "h": "It counts the days behind you too.", "d": "Days left for the future, days passed for the past: the day you quit smoking, the day you started running.", "s": [["daysgo-yeni", "New Event with Count Down selected"], ["daysgo-ileri", "Count Up: days since starting"]]}
+  ],
+  "allTitle": "What’s in DaysGo?",
+  "allSub": "It counts the time left until a future day, or the time since a past one.",
+  "all": [
+   ["arrows", "Count down and up", "Days left or days passed.", "", "daysgo-ileri", "It counts the time left until a future day: a holiday, an exam, a wedding. It also counts the time since a past day: the day you quit smoking, the day you started working out."],
+   ["live", "Second by second", "Days, hours, minutes, seconds.", "", "daysgo-detay", "Tap an event and the big counter opens; days, hours, minutes and seconds tick live."],
+   ["star", "Ready-made event types", "Birthday, exam, holiday…", "", "daysgo-liste", "43 ready-made types such as birthday, anniversary, exam, vacation and holiday, each with its own icon and color. Enter the date once and DaysGo does the counting."],
+   ["list", "List and grid", "Two views.", "", "daysgo-izgara", "See your events as large colorful cards or a two-column grid, and pin the one that matters to the top."],
+   ["spark", "Color and icon", "Each type has its own color.", "", "daysgo-turler", "Every event type comes with its own color and icon. Picking your own color and icon is part of Pro."],
+   ["widget", "Widgets", "Several sizes and designs.", "Pro", "daysgo-widget", "Home Screen widgets in several sizes and designs; see the days left without opening the app."],
+   ["island", "Live Activity and Dynamic Island", "Time left on the Lock Screen.", "Pro", "daysgo-island", "The event you choose stays on the Lock Screen and in the Dynamic Island, with the time left and a progress bar."],
+   ["watch", "Apple Watch", "Days left on your wrist.", "", "", "The free version shows your event list on the watch; Pro adds event details and pinning."],
+   ["bell", "Reminders", "A notification before the big day.", "Pro", "daysgo-ayarlar", "An hour, a day or a week before the event; or every day at the same time, or on dates you choose."],
+   ["lock", "PIN lock", "Lock the app with a code.", "Pro", "daysgo-ayarlar", "Set a code under Settings → Security so only you can see your events."],
+   ["cloud", "Backup and export", "Move to a new phone.", "Pro", "daysgo-ayarlar", "Back up your events, restore them on a new phone or export them."],
+   ["globe", "22 languages", "English, Turkish and more.", "", "", "The app is available in 22 languages, and you can switch the language inside the app."]
+  ],
+  "note": "Features marked Pro need a yearly subscription or a lifetime purchase."
+ }
+}

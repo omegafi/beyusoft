@@ -1,0 +1,380 @@
+{
+ "habitom": {
+  "title": "Zinciri kırma.",
+  "lede": "Her gün bir tik; tikler yan yana gelince seri.",
+  "href": "https://apps.apple.com/tr/app/id6761863172?ct=site-ana",
+  "cta": "Habitom'u App Store'dan indir",
+  "plan": "Ücretsiz: 3 alışkanlık ve seri takibi. Sınırsız alışkanlık, widget, hatırlatıcı, ayrıntılı istatistik ve yedekleme Premium ile.",
+  "f": [
+   {
+    "c": "Bugün",
+    "i": "today",
+    "h": "Bugün ne yapacaksın?",
+    "d": "Tek dokunuş, sayı ya da süre: 8 bardak su, 20 sayfa kitap, 30 dakika koşu.",
+    "s": [
+     [
+      "habitom-bugun",
+      "Bugün ekranı: Su İç 5/8 bardak, Koşu, Meditasyon, Japonca Öğren",
+      "habitom-bugun-koyu"
+     ],
+     [
+      "habitom-bugun-tamam",
+      "Günün sonu: beş alışkanlığın hepsi işaretli"
+     ]
+    ]
+   },
+   {
+    "c": "Takvim ve seri",
+    "i": "cal",
+    "h": "Boşluklar hemen göze çarpar.",
+    "d": "Hafta, ay ve yıl görünümü; art arda günler zincir olur, en iyi serin silinmez.",
+    "s": [
+     [
+      "habitom-zincir",
+      "Aylık zincir: Kitap Oku, 10 günlük seri"
+     ],
+     [
+      "habitom-haftalik",
+      "Haftalık görünüm: dört alışkanlığın yedi günü"
+     ],
+     [
+      "habitom-yillik",
+      "Yıllık ısı haritası, 78 aktif gün"
+     ],
+     [
+      "habitom-aylik-hedef",
+      "Aylık hedef: Para Biriktir 3.000 / 3.000, tamamlandı"
+     ]
+    ]
+   },
+   {
+    "c": "Widget",
+    "i": "widget",
+    "h": "Ana ekrandan bak.",
+    "d": "Günlük, haftalık, aylık ve yıllık takvim; uygulamayı açmadan.",
+    "s": [
+     [
+      "habitom-widget",
+      "Ana ekranda Habitom widget’ları: yıllık takvim ve haftalık görünüm"
+     ]
+    ]
+   },
+   {
+    "c": "Zamanlayıcı",
+    "i": "timer",
+    "h": "Süre dolunca tik kendiliğinden.",
+    "d": "Ders, meditasyon, odak: halka dolar, süre Dinamik Ada’da da akar.",
+    "s": [
+     [
+      "habitom-zamanlayici",
+      "Meditasyon zamanlayıcısı yüzde 40’ta"
+     ]
+    ]
+   },
+   {
+    "c": "Hazır alışkanlıklar",
+    "i": "spark",
+    "h": "Ne ekleyeceğini düşünme.",
+    "d": "100’den fazla hazır alışkanlık; hedefi ve simgesi yazılı gelir.",
+    "s": [
+     [
+      "habitom-sablonlar",
+      "Hazır alışkanlıklar: Su İç, Spor Yap, Kitap Oku"
+     ]
+    ]
+   },
+   {
+    "c": "İstatistik ve kupalar",
+    "i": "chart",
+    "h": "41 gün, üst üste.",
+    "d": "Seriler, haftalık çubuklar, her alışkanlığın kendi grafiği; puan ve kupalar.",
+    "s": [
+     [
+      "habitom-istatistik",
+      "İstatistikler: 41 günlük aktif seri, bu ay yüzde 85"
+     ],
+     [
+      "habitom-basarilar-koyu",
+      "Başarılar: 17.970 puan, 36 kupa"
+     ],
+     [
+      "habitom-detay",
+      "Kitap Oku ayrıntısı: son 30 günün grafiği"
+     ]
+    ]
+   }
+  ],
+  "allTitle": "Habitom’da neler var?",
+  "allSub": "Alışkanlığı küçük, görünür adımlara böler: bir dokunuş, bir sayı ya da birkaç dakika.",
+  "all": [
+   [
+    "today",
+    "Üç takip biçimi",
+    "Görev, sayaç ve zamanlayıcı.",
+    "",
+    "habitom-turler",
+    "Yeni alışkanlık eklerken türünü seçersin. Görev tek dokunuşla biter. Sayaç bardak, sayfa ya da tekrar gibi bir miktarı sayar. Zamanlayıcı belirlediğin süreyi tutar. Hedef, birim, simge ve renk aynı ekranda."
+   ],
+   [
+    "spark",
+    "100+ hazır alışkanlık",
+    "Hedefi ve simgesiyle hazır gelir.",
+    "",
+    "habitom-sablonlar",
+    "Su iç, kitap oku, spor yap, namaz, ders gibi alışkanlıklar hedefi, birimi ve simgesiyle hazır. Birini seçip olduğu gibi ekleyebilir ya da değiştirebilirsin."
+   ],
+   [
+    "flame",
+    "Seri takibi",
+    "Seri kırılsa da en iyi serin kalır.",
+    "",
+    "habitom-zincir",
+    "Art arda tamamlanan günler takvimde birbirine bağlanır. Altta toplam gün, en iyi seri ve şu anki seri yazar. Bir gün kaçırsan bile en iyi serin silinmez."
+   ],
+   [
+    "cal",
+    "Hafta, ay, yıl",
+    "Takvim ve yıllık ısı haritası.",
+    "",
+    "habitom-yillik",
+    "Haftalık görünümde bütün alışkanlıkların yedi günü yan yana. Aylık görünümde her biri kendi renginde takvim. Yıllık ısı haritasında bütün yıl tek ekranda."
+   ],
+   [
+    "timer",
+    "Zamanlayıcı ve Dinamik Ada",
+    "Süre kilit ekranında da akar.",
+    "",
+    "habitom-zamanlayici",
+    "Süreli bir alışkanlığı başlatınca halka dolmaya başlar. Uygulamadan çıksan da süre kilit ekranında ve Dinamik Ada’da görünür; süre dolunca alışkanlık tamamlanır ve bildirim gelir."
+   ],
+   [
+    "widget",
+    "Widget’lar",
+    "Ana ekranda takvim.",
+    "Premium",
+    "habitom-widget",
+    "Günlük, haftalık, aylık ve yıllık takvim widget’ları. Uygulamayı açmadan bugün neyi yaptığını, neyi atladığını görürsün."
+   ],
+   [
+    "bell",
+    "Hatırlatıcılar",
+    "Alışkanlık başına ayrı saat.",
+    "Premium",
+    "habitom-hatirlatici",
+    "Her alışkanlık için ayrı saat. Ayrıca sabah, öğle, akşam ve gün sonu hatırlatıcıları; mesajını kendin yazarsın."
+   ],
+   [
+    "chart",
+    "Ayrıntılı istatistik",
+    "Başarı oranı ve grafikler.",
+    "Premium",
+    "habitom-istatistik",
+    "Aktif seri, bu ayın başarı oranı, haftanın hangi günü daha iyi gittiğin. Her alışkanlığın kendi grafiği ve geçmişi."
+   ],
+   [
+    "trophy",
+    "Puan ve kupalar",
+    "Seriler puan kazandırır.",
+    "Premium",
+    "habitom-basarilar-koyu",
+    "Tamamladığın günler ve seriler puan kazandırır; belirli eşiklerde kupa açılır."
+   ],
+   [
+    "cloud",
+    "Yedekleme",
+    "Yeni telefona taşı.",
+    "Premium",
+    "",
+    "Kayıtların yalnızca telefonunda durur. Yedek alıp yeni telefonunda geri yükleyerek alışkanlıklarını ve geçmişini taşırsın."
+   ],
+   [
+    "moon",
+    "Açık ve koyu tema",
+    "Sistem ayarına uyar.",
+    "",
+    "habitom-bugun-koyu",
+    "Uygulama telefonunun açık ya da koyu ayarına uyar; widget’lar da öyle."
+   ],
+   [
+    "lock",
+    "Hesap yok, takip yok",
+    "Kayıtlar iPhone’unda.",
+    "",
+    "",
+    "Hesap açman gerekmez. Girdiğin her şey yalnızca iPhone’unda saklanır; reklam, analiz ya da izleme aracı yoktur."
+   ]
+  ],
+  "note": "Premium etiketli özellikler abonelik ya da tek seferlik satın alma ister."
+ },
+ "daysgo": {
+  "title": "Kaç gün kaldı?",
+  "lede": "Bayrama, yıldönümüne, sınava. Ya da bir başlangıçtan bu yana geçen gün.",
+  "href": "https://apps.apple.com/tr/app/id6742336109?ct=site-ana",
+  "cta": "DaysGo'yu App Store'dan indir",
+  "plan": "Ücretsiz: 1 etkinlik. Sınırsız etkinlik, widget’lar, Dinamik Ada, hatırlatıcılar, PIN kilidi ve yedekleme Pro ile.",
+  "f": [
+   {
+    "c": "Liste",
+    "i": "list",
+    "h": "Her önemli gün, kendi renginde.",
+    "d": "Kart ya da iki sütunlu ızgara; her etkinliğin rengi ve simgesi.",
+    "s": [
+     [
+      "daysgo-liste",
+      "Renkli kartlar: Ramazan Bayramı’na 92 gün",
+      "daysgo-liste-koyu"
+     ],
+     [
+      "daysgo-izgara",
+      "İki sütunlu ızgara"
+     ]
+    ]
+   },
+   {
+    "c": "Canlı sayım",
+    "i": "live",
+    "h": "Saniyesi saniyesine.",
+    "d": "Gün, saat, dakika, saniye; etkinliğe dokununca büyük sayaç açılır.",
+    "s": [
+     [
+      "daysgo-detay",
+      "Ramazan Bayramı’na 91 gün 23 saat 59 dakika"
+     ]
+    ]
+   },
+   {
+    "c": "Widget ve Dinamik Ada",
+    "i": "island",
+    "h": "Uygulamayı açmadan bak.",
+    "d": "Farklı boy widget’lar; kilit ekranında kalan gün ve ilerleme.",
+    "s": [
+     [
+      "daysgo-widget-tr",
+      "Yaklaşan Etkinlikler ve Son Eklenen Etkinlikler widget’ları"
+     ],
+     [
+      "daysgo-kilit-canli",
+      "Kilit ekranında Ramazan Bayramı: 43 gün kaldı"
+     ]
+    ]
+   },
+   {
+    "c": "Geri ya da ileri say",
+    "i": "arrows",
+    "h": "Geçen günleri de sayar.",
+    "d": "Gelecek için kalan, geçmiş için geçen gün: sigarayı bıraktığın gün, spora başladığın gün.",
+    "s": [
+     [
+      "daysgo-yeni",
+      "Yeni Etkinlik: Geri Say seçili"
+     ],
+     [
+      "daysgo-ileri",
+      "İleri Say: Spor, 5 gün geçti"
+     ]
+    ]
+   }
+  ],
+  "allTitle": "DaysGo’da neler var?",
+  "allSub": "Gelecek bir güne kalan süreyi ya da geçmiş bir günden bu yana geçeni sayar.",
+  "all": [
+   [
+    "arrows",
+    "Geri ve ileri sayım",
+    "Kalan ya da geçen gün.",
+    "",
+    "daysgo-ileri",
+    "Gelecekteki bir gün için kalan süreyi sayar: bayram, sınav, düğün. Geçmişteki bir günden bu yana geçeni de sayar: sigarayı bıraktığın gün, spora başladığın gün."
+   ],
+   [
+    "live",
+    "Saniye saniye",
+    "Gün, saat, dakika, saniye.",
+    "",
+    "daysgo-detay",
+    "Etkinliğe dokununca büyük sayaç açılır; gün, saat, dakika ve saniye canlı akar."
+   ],
+   [
+    "star",
+    "Hazır etkinlik türleri",
+    "Bayram, doğum günü, sınav…",
+    "",
+    "daysgo-liste",
+    "Bayram, doğum günü, yıldönümü, sınav, tatil gibi 43 hazır tür; her biri kendi simgesi ve rengiyle. Tarihi bir kez girersin, gerisini DaysGo sayar."
+   ],
+   [
+    "list",
+    "Liste ve ızgara",
+    "İki görünüm.",
+    "",
+    "daysgo-izgara",
+    "Etkinliklerini büyük renkli kartlar ya da iki sütunlu ızgara olarak gör; önemli olanı en üste sabitle."
+   ],
+   [
+    "spark",
+    "Renk ve simge",
+    "Her türün kendi rengi.",
+    "",
+    "daysgo-turler",
+    "Her etkinlik türünün kendi rengi ve simgesi var. Kendi rengini ve simgeni seçmek Pro ile."
+   ],
+   [
+    "widget",
+    "Widget’lar",
+    "Farklı boy ve tasarımlar.",
+    "Pro",
+    "daysgo-widget-tr",
+    "Ana ekranda farklı boy ve tasarımlarda widget’lar; uygulamayı açmadan kalan günü görürsün."
+   ],
+   [
+    "island",
+    "Canlı Etkinlik ve Dinamik Ada",
+    "Kilit ekranında kalan süre.",
+    "Pro",
+    "daysgo-kilit-canli",
+    "Seçtiğin etkinlik kilit ekranında ve Dinamik Ada’da durur; kalan süre ve ilerleme çubuğu görünür."
+   ],
+   [
+    "watch",
+    "Apple Watch",
+    "Saatinde de kalan gün.",
+    "",
+    "",
+    "Ücretsiz sürümde saatinde etkinlik listesi; Pro ile etkinlik ayrıntısı ve sabitleme."
+   ],
+   [
+    "bell",
+    "Hatırlatıcılar",
+    "Önemli günden önce bildirim.",
+    "Pro",
+    "daysgo-ayarlar",
+    "Etkinlikten bir saat, bir gün ya da bir hafta önce; istersen her gün aynı saatte ya da kendi seçtiğin tarihlerde bildirim."
+   ],
+   [
+    "lock",
+    "PIN kilidi",
+    "Uygulamayı şifreyle kilitle.",
+    "Pro",
+    "daysgo-ayarlar",
+    "Ayarlar → Güvenlik’ten uygulamaya şifre koyarsın; etkinliklerini yalnızca sen görürsün."
+   ],
+   [
+    "cloud",
+    "Yedekleme ve dışa aktarma",
+    "Yeni telefona taşı.",
+    "Pro",
+    "daysgo-ayarlar",
+    "Etkinliklerini yedekle, yeni telefonda geri yükle ya da dışa aktar."
+   ],
+   [
+    "globe",
+    "22 dil",
+    "Türkçe dahil.",
+    "",
+    "",
+    "Uygulama Türkçe dahil 22 dilde; dili uygulamanın içinden değiştirebilirsin."
+   ]
+  ],
+  "note": "Pro etiketli özellikler yıllık abonelik ya da ömür boyu satın alma ister."
+ }
+}

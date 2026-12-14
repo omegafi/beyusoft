@@ -1,24 +1,31 @@
 <!doctype html>
-<html lang="tr">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="google-site-verification" content="1rM_CCE0vC4mkd00aQc2Y67yWn4fCe1cIZpMp-7rPWA">
-<title>Beyusoft · Habitom ve DaysGo, iPhone uygulamaları</title>
-<meta name="description" content="Habitom ile alışkanlıklarını her gün işaretle, DaysGo ile önemli günlere kalan süreyi say. Ekranları ve widget'ları tek tek gez.">
-<meta property="og:title" content="Beyusoft: Habitom ve DaysGo">
+<title>Beyusoft · Habitom and DaysGo, iPhone apps</title>
+<meta name="description" content="Check off your habits every day with Habitom, and count the days to the moments that matter with DaysGo. Browse every screen and widget.">
+<meta property="og:title" content="Beyusoft: Habitom and DaysGo">
 <meta property="og:site_name" content="Beyusoft">
-<meta property="og:description" content="Her günün tikini Habitom tutar, önemli günlere kalan süreyi DaysGo sayar.">
+<meta property="og:description" content="Habitom keeps your daily checks, DaysGo counts the days to what matters.">
 <link rel="canonical" href="https://omegafi.github.io/beyusoft/">
+<link rel="alternate" hreflang="en" href="https://omegafi.github.io/beyusoft/">
+<link rel="alternate" hreflang="tr" href="https://omegafi.github.io/beyusoft/tr/">
+<link rel="alternate" hreflang="x-default" href="https://omegafi.github.io/beyusoft/">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://omegafi.github.io/beyusoft/">
 <meta property="og:image" content="https://omegafi.github.io/beyusoft/assets/shots/habitom-bugun.jpg">
-<meta property="og:locale" content="tr_TR">
+<meta property="og:locale" content="en_US">
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#f4f5f2" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="assets/habitom-icon.png">
 <link rel="apple-touch-icon" href="assets/habitom-icon.png">
+<script>
+// Dil seçimi: Türkiye'den (ya da Türkçe tarayıcıyla) gelen Türkçe sayfayı görür, diğerleri İngilizce.
+(function(){var d;try{d=localStorage.getItem('dil')}catch(e){}if(!d){if(/bot|crawl|spider|slurp|lighthouse|facebookexternalhit|preview/i.test(navigator.userAgent))return;var z='';try{z=Intl.DateTimeFormat().resolvedOptions().timeZone||''}catch(e){}var l=((navigator.languages&&navigator.languages[0])||navigator.language||'').toLowerCase();d=(z==='Europe/Istanbul'||z==='Asia/Istanbul'||l.slice(0,2)==='tr')?'tr':'en'}if(d==='tr')location.replace('tr/'+location.hash)})();
+</script>
 <script>
 // Tema, sayfa çizilmeden seçilsin: kayıtlı tercih yoksa sistem ayarı.
 (function(){try{var t=localStorage.getItem('tema');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t;}catch(e){}})();
@@ -57,7 +64,8 @@ a{color:inherit}
 .apps img{width:28px;height:28px;border-radius:7px}
 .apps button[aria-pressed="true"]{background:var(--chip-on);color:var(--ink)}
 .apps .soon-tag{font:700 10.5px/1 var(--text);padding:3px 6px;border-radius:6px;background:#8a66c4;color:#fff}
-.theme{margin-left:auto;appearance:none;width:42px;height:42px;border-radius:14px;border:1px solid var(--chip-line);background:var(--chip);color:var(--ink);display:grid;place-items:center;cursor:pointer}
+.lang{margin-left:auto;display:grid;place-items:center;height:42px;padding:0 13px;border-radius:14px;border:1px solid var(--chip-line);background:var(--chip);color:var(--ink);font:700 14px/1 var(--text);text-decoration:none}
+.theme{appearance:none;width:42px;height:42px;border-radius:14px;border:1px solid var(--chip-line);background:var(--chip);color:var(--ink);display:grid;place-items:center;cursor:pointer}
 .theme svg{width:20px;height:20px}
 .theme .sun{display:none}
 :root[data-theme="light"] .theme .sun,:root:not([data-theme]) .theme .sun{display:block}
@@ -217,12 +225,13 @@ dialog.sheet .x{position:absolute;top:14px;right:14px;z-index:2;background:var(-
 <body data-app="habitom">
 <div class="wrap">
   <div class="top">
-    <a class="brand" href="./" aria-label="Beyusoft ana sayfa">Beyusoft</a>
-    <div class="apps" role="group" aria-label="Uygulama">
+    <a class="brand" href="./" aria-label="Beyusoft home">Beyusoft</a>
+    <div class="apps" role="group" aria-label="App">
       <button type="button" aria-pressed="true" data-app="habitom"><img src="assets/habitom-icon.png" alt="">Habitom</button>
       <button type="button" aria-pressed="false" data-app="daysgo"><img src="assets/daysgo-icon.png" alt="">DaysGo</button>
     </div>
-    <button type="button" class="theme" id="theme" aria-label="Temayı değiştir">
+    <a class="lang" href="tr/" hreflang="tr" lang="tr" onclick="try{localStorage.setItem('dil','tr')}catch(e){}">Türkçe</a>
+    <button type="button" class="theme" id="theme" aria-label="Change theme">
       <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="currentColor"/><g stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 1.5v2.5M12 20v2.5M1.5 12H4M20 12h2.5M4.6 4.6l1.8 1.8M17.6 17.6l1.8 1.8M4.6 19.4l1.8-1.8M17.6 6.4l1.8-1.8"/></g></svg>
       <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20.5 14.6A8.6 8.6 0 0 1 9.4 3.5a.6.6 0 0 0-.8-.7A9.8 9.8 0 1 0 21.2 15.4a.6.6 0 0 0-.7-.8z"/></svg>
     </button>
@@ -232,26 +241,25 @@ dialog.sheet .x{position:absolute;top:14px;right:14px;z-index:2;background:var(-
     <section class="intro">
       <div class="counter" id="counter"></div>
       <div aria-live="polite">
-        <h1 id="title">Zinciri kırma.</h1>
-        <p class="lede" id="lede">Her gün bir tik; tikler yan yana gelince seri.</p>
+        <h1 id="title">Don’t break the chain.</h1>
+        <p class="lede" id="lede">One check a day. Line the checks up and you have a streak.</p>
       </div>
-      <a class="cta" id="cta" href="https://apps.apple.com/tr/app/id6761863172?ct=site-ana"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16.4 12.6c0-2.6 2.1-3.8 2.2-3.9-1.2-1.8-3.1-2-3.7-2-1.6-.2-3.1.9-3.9.9-.8 0-2-.9-3.4-.9-1.7 0-3.3 1-4.2 2.6-1.8 3.1-.5 7.7 1.3 10.2.8 1.2 1.8 2.6 3.1 2.6 1.3-.1 1.7-.8 3.3-.8 1.5 0 1.9.8 3.3.8 1.4 0 2.2-1.3 3-2.5 1-1.4 1.4-2.8 1.4-2.9 0 0-2.4-1-2.4-4.1zM13.9 4.9c.7-.8 1.2-2 1-3.1-1 0-2.2.7-2.9 1.5-.6.7-1.2 1.9-1 3 1.1.1 2.2-.6 2.9-1.4z"/></svg><span id="cta-text">Habitom'u App Store'dan indir</span></a>
-      <span class="plan" id="plan">Ücretsiz: 3 alışkanlık ve seri takibi. Sınırsız alışkanlık, widget, hatırlatıcı, ayrıntılı istatistik ve yedekleme Premium ile.</span>
-      <a class="more-app" id="more-app" href="habitom/">Habitom’un bütün özellikleri →</a>
+      <a class="cta" id="cta" href="https://apps.apple.com/app/id6761863172?ct=site-home-en"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16.4 12.6c0-2.6 2.1-3.8 2.2-3.9-1.2-1.8-3.1-2-3.7-2-1.6-.2-3.1.9-3.9.9-.8 0-2-.9-3.4-.9-1.7 0-3.3 1-4.2 2.6-1.8 3.1-.5 7.7 1.3 10.2.8 1.2 1.8 2.6 3.1 2.6 1.3-.1 1.7-.8 3.3-.8 1.5 0 1.9.8 3.3.8 1.4 0 2.2-1.3 3-2.5 1-1.4 1.4-2.8 1.4-2.9 0 0-2.4-1-2.4-4.1zM13.9 4.9c.7-.8 1.2-2 1-3.1-1 0-2.2.7-2.9 1.5-.6.7-1.2 1.9-1 3 1.1.1 2.2-.6 2.9-1.4z"/></svg><span id="cta-text">Download Habitom on the App Store</span></a>
+      <span class="plan" id="plan">Free: 3 habits with streak tracking. Unlimited habits, widgets, reminders, detailed stats and backups with Premium.</span>
+      <a class="more-app" id="more-app" href="habitom/">All Habitom features →</a>
     </section>
 
-    <div class="chips" id="chips" role="group" aria-label="Özellikler: dokun, ekranlarını gör"></div>
+    <div class="chips" id="chips" role="group" aria-label="Features: tap to see the screens"></div>
 
     <div class="device" id="device">
-      <h2 class="hook" id="hook" aria-live="polite">Bugün ne yapacaksın?</h2>
+      <h2 class="hook" id="hook" aria-live="polite">What’s on today?</h2>
       <div class="frame">
-        <span class="badge">Önizleme · henüz yayında değil</span>
-        <div class="view" id="view" tabindex="0" role="group" aria-roledescription="ekran görüntüleri" aria-label="Ekranlar: yana kaydır ya da ok tuşlarını kullan"><div class="track" id="track"></div></div>
+                <div class="view" id="view" tabindex="0" role="group" aria-roledescription="screenshots" aria-label="Screens: swipe or use the arrow keys"><div class="track" id="track"></div></div>
       </div>
       <div class="controls">
-        <button type="button" class="step" id="prev" aria-label="Önceki ekran">‹</button>
+        <button type="button" class="step" id="prev" aria-label="Previous screen">‹</button>
         <div class="dots" id="dots"></div>
-        <button type="button" class="step" id="next" aria-label="Sonraki ekran">›</button>
+        <button type="button" class="step" id="next" aria-label="Next screen">›</button>
       </div>
       <p class="desc" id="desc"></p>
     </div>
@@ -259,7 +267,7 @@ dialog.sheet .x{position:absolute;top:14px;right:14px;z-index:2;background:var(-
 </div>
 
 <dialog class="sheet" id="sheet" aria-labelledby="sh-t">
-  <button type="button" class="step x" id="sh-x" aria-label="Kapat">✕</button>
+  <button type="button" class="step x" id="sh-x" aria-label="Close">✕</button>
   <div class="sh">
     <div class="pic" id="sh-pic"></div>
     <div>
@@ -268,8 +276,8 @@ dialog.sheet .x{position:absolute;top:14px;right:14px;z-index:2;background:var(-
       <span class="tag" id="sh-tag"></span>
       <p class="long" id="sh-p"></p>
       <div class="nav"><span id="sh-n"></span>
-        <button type="button" class="step" id="sh-prev" aria-label="Önceki özellik">‹</button>
-        <button type="button" class="step" id="sh-next" aria-label="Sonraki özellik">›</button>
+        <button type="button" class="step" id="sh-prev" aria-label="Previous feature">‹</button>
+        <button type="button" class="step" id="sh-next" aria-label="Next feature">›</button>
       </div>
     </div>
   </div>
@@ -278,71 +286,49 @@ dialog.sheet .x{position:absolute;top:14px;right:14px;z-index:2;background:var(-
 <section class="all"><div class="wrap">
   <h2 id="all-title"></h2>
   <p class="sub" id="all-sub"></p>
-  <p class="hint">Bir özelliğe dokun, ekranını ve ayrıntısını gör.</p>
+  <p class="hint">Tap a feature to see its screen and details.</p>
   <div class="grid" id="all-grid"></div>
   <p class="note" id="all-note"></p>
 </div></section>
 
 <footer class="foot">
   <div class="wrap">
-    <p class="trust"><b>Hesap yok, takip yok.</b> Habitom ve DaysGo kişisel veri toplamaz; girdiğin her şey yalnızca iPhone’unda kalır. Reklam, analiz ve izleme aracı yoktur.</p>
+    <p class="trust"><b>No account, no tracking.</b> Habitom and DaysGo collect no personal data; everything you enter stays on your iPhone. No ads, analytics or tracking tools.</p>
     <div class="legal">
       <section>
         <h3><img src="assets/habitom-icon.png" alt="">Habitom</h3>
         <ul>
-          <li><a href="habitom/">Habitom sayfası</a></li>
-          <li><a href="legal/habitom-privacy.html">Gizlilik politikası</a></li>
-          <li><a href="legal/habitom-terms.html">Kullanım koşulları</a></li>
-          <li><a href="legal/support.html">Destek ve sık sorulanlar</a></li>
+          <li><a href="habitom/">Habitom page</a></li>
+          <li><a href="legal/habitom-privacy.html">Privacy policy</a></li>
+          <li><a href="legal/habitom-terms.html">Terms of use</a></li>
+          <li><a href="legal/support.html">Support and FAQ</a></li>
           <li><a href="mailto:habitro2026@gmail.com">habitro2026@gmail.com</a></li>
         </ul>
       </section>
       <section>
         <h3><img src="assets/daysgo-icon.png" alt="">DaysGo</h3>
         <ul>
-          <li><a href="daysgo/">DaysGo sayfası</a></li>
-          <li><a href="legal/daysgo-privacy.html">Gizlilik politikası</a></li>
-          <li><a href="legal/daysgo-terms.html">Kullanım koşulları</a></li>
-          <li><a href="legal/support.html">Destek ve sık sorulanlar</a></li>
+          <li><a href="daysgo/">DaysGo page</a></li>
+          <li><a href="legal/daysgo-privacy.html">Privacy policy</a></li>
+          <li><a href="legal/daysgo-terms.html">Terms of use</a></li>
+          <li><a href="legal/support.html">Support and FAQ</a></li>
           <li><a href="mailto:support@serverdogan.com">support@serverdogan.com</a></li>
-          <li><a href="araclar/">Ücretsiz gün hesaplama araçları</a></li>
+          <li><a href="calculators/">Free day counter tools</a></li>
         </ul>
       </section>
     </div>
-    <p class="subs"><b>Abonelikler.</b> Premium ve Pro abonelikleri, dönem bitmeden en az 24 saat önce iptal edilmezse kendiliğinden yenilenir; ücret Apple Kimliği hesabından alınır. Aboneliği iPhone’da Ayarlar → adın → Abonelikler bölümünden yönetebilir ya da iptal edebilirsin. Satın alımları yeni telefonda uygulamanın Ayarlar ekranındaki Satın Alımları Geri Yükle ile geri alırsın.</p>
-    <p class="copy">© 2026 Beyusoft · Server Doğan. Apple, App Store, iPhone ve Apple Watch, Apple Inc.’in ticari markalarıdır.</p>
+    <p class="subs"><b>Subscriptions.</b> Premium and Pro subscriptions renew automatically unless cancelled at least 24 hours before the end of the current period; payment is charged to your Apple Account. Manage or cancel on your iPhone under Settings → your name → Subscriptions. On a new phone, use Restore Purchases in the app’s Settings.</p>
+    <p class="copy">© 2026 Beyusoft · Server Doğan. Apple, App Store, iPhone and Apple Watch are trademarks of Apple Inc.</p>
   </div>
 </footer>
 
 <script>
-var ICONS={today:'<circle cx="12" cy="12" r="8.5"/><path d="m8.3 12.2 2.5 2.5 5-5.2"/>',cal:'<rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M3.5 9.5h17M8 3v4M16 3v4"/><path d="M8 13.5h.01M12 13.5h.01M16 13.5h.01M8 17h.01M12 17h.01"/>',widget:'<rect x="3.5" y="3.5" width="7.5" height="7.5" rx="2"/><rect x="13" y="3.5" width="7.5" height="7.5" rx="2"/><rect x="3.5" y="13" width="17" height="7.5" rx="2"/>',timer:'<circle cx="12" cy="13.5" r="7.5"/><path d="M12 13.5V9.5M9.5 2.5h5"/>',spark:'<path d="M12 3.5l1.9 4.6 4.6 1.9-4.6 1.9L12 16.5l-1.9-4.6L5.5 10l4.6-1.9z"/><path d="M18.5 15.5l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z"/>',chart:'<path d="M4 20h16"/><path d="M7 16.5v-4M12 16.5v-9M17 16.5V11"/>',list:'<rect x="3.5" y="4" width="17" height="6.5" rx="2"/><rect x="3.5" y="13.5" width="17" height="6.5" rx="2"/>',live:'<circle cx="12" cy="12" r="8.5"/><path d="M12 7v5l3.2 2"/>',island:'<rect x="6.5" y="2.5" width="11" height="19" rx="3"/><rect x="9.3" y="4.7" width="5.4" height="1.8" rx=".9"/><path d="M9.5 16h5"/>',arrows:'<path d="M4 9h13l-3.5-3.5M20 15H7l3.5 3.5"/>',scale:'<path d="M5 20h14l-1.6-11H6.6z"/><path d="M9.5 9a2.5 2.5 0 0 1 5 0"/><path d="M12 13.5l1.5-2"/>',meal:'<path d="M7 3v7a2 2 0 0 0 4 0V3M9 10v11M16.5 21V3c-2 1-3 3.5-3 6.5 0 2 1 3 3 3"/>',drop:'<path d="M12 3.5s6 6.4 6 10.7a6 6 0 0 1-12 0C6 9.9 12 3.5 12 3.5z"/>',camera:'<path d="M4 8.5A2 2 0 0 1 6 6.5h2l1.5-2h5l1.5 2h2a2 2 0 0 1 2 2V18a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z"/><circle cx="12" cy="13" r="3.5"/>',barcode:'<path d="M4 7V5h3M20 7V5h-3M4 17v2h3M20 17v2h-3M8 9v6M11 9v6M13.5 9v6M16 9v6"/>',bell:'<path d="M6 16.5V11a6 6 0 0 1 12 0v5.5l1.5 1.5h-15z"/><path d="M10 20.5a2 2 0 0 0 4 0"/>',lock:'<rect x="5" y="10.5" width="14" height="10" rx="2.5"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/>',cloud:'<path d="M7 18.5a4.5 4.5 0 0 1-.5-9 6 6 0 0 1 11.4 1.6A3.8 3.8 0 0 1 17.5 18.5z"/>',globe:'<circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.5 2.6 3.5 5.4 3.5 8.5s-1 5.9-3.5 8.5c-2.5-2.6-3.5-5.4-3.5-8.5s1-5.9 3.5-8.5z"/>',moon:'<path d="M19.5 14.5A8 8 0 0 1 9.5 4.5a8 8 0 1 0 10 10z"/>',flame:'<path d="M12 21a6 6 0 0 0 6-6c0-4-3-6-4-10-1.5 2-2 3.5-2 5-1-1-1.5-2-1.5-3C8 9 6 11.5 6 15a6 6 0 0 0 6 6z"/>',trophy:'<path d="M8 4h8v5a4 4 0 0 1-8 0zM8 6H5a3 3 0 0 0 3 4M16 6h3a3 3 0 0 1-3 4M12 13v4M8.5 20.5h7M10 17h4"/>',watch:'<rect x="6.5" y="6" width="11" height="12" rx="3"/><path d="M9 6l.5-2.5h5L15 6M9 18l.5 2.5h5L15 18"/>',star:'<path d="M12 3.8l2.5 5.2 5.6.7-4.1 3.9 1 5.6L12 16.5l-5 2.7 1-5.6-4.1-3.9 5.6-.7z"/>',export:'<path d="M12 15V3.5M8 7.5l4-4 4 4M5 13v5.5A1.5 1.5 0 0 0 6.5 20h11a1.5 1.5 0 0 0 1.5-1.5V13"/>'};
+var ICONS={"today": "<circle cx=\"12\" cy=\"12\" r=\"8.5\"/><path d=\"m8.3 12.2 2.5 2.5 5-5.2\"/>", "cal": "<rect x=\"3.5\" y=\"5\" width=\"17\" height=\"15\" rx=\"3\"/><path d=\"M3.5 9.5h17M8 3v4M16 3v4\"/><path d=\"M8 13.5h.01M12 13.5h.01M16 13.5h.01M8 17h.01M12 17h.01\"/>", "widget": "<rect x=\"3.5\" y=\"3.5\" width=\"7.5\" height=\"7.5\" rx=\"2\"/><rect x=\"13\" y=\"3.5\" width=\"7.5\" height=\"7.5\" rx=\"2\"/><rect x=\"3.5\" y=\"13\" width=\"17\" height=\"7.5\" rx=\"2\"/>", "timer": "<circle cx=\"12\" cy=\"13.5\" r=\"7.5\"/><path d=\"M12 13.5V9.5M9.5 2.5h5\"/>", "spark": "<path d=\"M12 3.5l1.9 4.6 4.6 1.9-4.6 1.9L12 16.5l-1.9-4.6L5.5 10l4.6-1.9z\"/><path d=\"M18.5 15.5l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z\"/>", "chart": "<path d=\"M4 20h16\"/><path d=\"M7 16.5v-4M12 16.5v-9M17 16.5V11\"/>", "list": "<rect x=\"3.5\" y=\"4\" width=\"17\" height=\"6.5\" rx=\"2\"/><rect x=\"3.5\" y=\"13.5\" width=\"17\" height=\"6.5\" rx=\"2\"/>", "live": "<circle cx=\"12\" cy=\"12\" r=\"8.5\"/><path d=\"M12 7v5l3.2 2\"/>", "island": "<rect x=\"6.5\" y=\"2.5\" width=\"11\" height=\"19\" rx=\"3\"/><rect x=\"9.3\" y=\"4.7\" width=\"5.4\" height=\"1.8\" rx=\".9\"/><path d=\"M9.5 16h5\"/>", "arrows": "<path d=\"M4 9h13l-3.5-3.5M20 15H7l3.5 3.5\"/>", "scale": "<path d=\"M5 20h14l-1.6-11H6.6z\"/><path d=\"M9.5 9a2.5 2.5 0 0 1 5 0\"/><path d=\"M12 13.5l1.5-2\"/>", "meal": "<path d=\"M7 3v7a2 2 0 0 0 4 0V3M9 10v11M16.5 21V3c-2 1-3 3.5-3 6.5 0 2 1 3 3 3\"/>", "drop": "<path d=\"M12 3.5s6 6.4 6 10.7a6 6 0 0 1-12 0C6 9.9 12 3.5 12 3.5z\"/>", "camera": "<path d=\"M4 8.5A2 2 0 0 1 6 6.5h2l1.5-2h5l1.5 2h2a2 2 0 0 1 2 2V18a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z\"/><circle cx=\"12\" cy=\"13\" r=\"3.5\"/>", "barcode": "<path d=\"M4 7V5h3M20 7V5h-3M4 17v2h3M20 17v2h-3M8 9v6M11 9v6M13.5 9v6M16 9v6\"/>", "bell": "<path d=\"M6 16.5V11a6 6 0 0 1 12 0v5.5l1.5 1.5h-15z\"/><path d=\"M10 20.5a2 2 0 0 0 4 0\"/>", "lock": "<rect x=\"5\" y=\"10.5\" width=\"14\" height=\"10\" rx=\"2.5\"/><path d=\"M8 10.5V8a4 4 0 0 1 8 0v2.5\"/>", "cloud": "<path d=\"M7 18.5a4.5 4.5 0 0 1-.5-9 6 6 0 0 1 11.4 1.6A3.8 3.8 0 0 1 17.5 18.5z\"/>", "globe": "<circle cx=\"12\" cy=\"12\" r=\"8.5\"/><path d=\"M3.5 12h17M12 3.5c2.5 2.6 3.5 5.4 3.5 8.5s-1 5.9-3.5 8.5c-2.5-2.6-3.5-5.4-3.5-8.5s1-5.9 3.5-8.5z\"/>", "moon": "<path d=\"M19.5 14.5A8 8 0 0 1 9.5 4.5a8 8 0 1 0 10 10z\"/>", "flame": "<path d=\"M12 21a6 6 0 0 0 6-6c0-4-3-6-4-10-1.5 2-2 3.5-2 5-1-1-1.5-2-1.5-3C8 9 6 11.5 6 15a6 6 0 0 0 6 6z\"/>", "trophy": "<path d=\"M8 4h8v5a4 4 0 0 1-8 0zM8 6H5a3 3 0 0 0 3 4M16 6h3a3 3 0 0 1-3 4M12 13v4M8.5 20.5h7M10 17h4\"/>", "watch": "<rect x=\"6.5\" y=\"6\" width=\"11\" height=\"12\" rx=\"3\"/><path d=\"M9 6l.5-2.5h5L15 6M9 18l.5 2.5h5L15 18\"/>", "star": "<path d=\"M12 3.8l2.5 5.2 5.6.7-4.1 3.9 1 5.6L12 16.5l-5 2.7 1-5.6-4.1-3.9 5.6-.7z\"/>", "export": "<path d=\"M12 15V3.5M8 7.5l4-4 4 4M5 13v5.5A1.5 1.5 0 0 0 6.5 20h11a1.5 1.5 0 0 0 1.5-1.5V13\"/>"};
 var S='assets/shots/';
 // f: telefondaki özellikler. c çip adı, i simge, h telefonun üstündeki başlık, d açıklama,
 // s ekranlar: [dosya, alt metin, (isteğe bağlı) koyu tema dosyası]. all: bütün özellikler listesi.
-var APPS={
-  habitom:{
-    title:'Zinciri kırma.',
-    lede:'Her gün bir tik; tikler yan yana gelince seri.',
-    href:'https://apps.apple.com/tr/app/id6761863172?ct=site-ana', cta:"Habitom'u App Store'dan indir",
-    plan:'Ücretsiz: 3 alışkanlık ve seri takibi. Sınırsız alışkanlık, widget, hatırlatıcı, ayrıntılı istatistik ve yedekleme Premium ile.',
-    f:[{"c": "Bugün", "i": "today", "h": "Bugün ne yapacaksın?", "d": "Tek dokunuş, sayı ya da süre: 8 bardak su, 20 sayfa kitap, 30 dakika koşu.", "s": [["habitom-bugun", "Bugün ekranı: Su İç 5/8 bardak, Koşu, Meditasyon, Japonca Öğren", "habitom-bugun-koyu"], ["habitom-bugun-tamam", "Günün sonu: beş alışkanlığın hepsi işaretli"]]}, {"c": "Takvim ve seri", "i": "cal", "h": "Boşluklar hemen göze çarpar.", "d": "Hafta, ay ve yıl görünümü; art arda günler zincir olur, en iyi serin silinmez.", "s": [["habitom-zincir", "Aylık zincir: Kitap Oku, 10 günlük seri"], ["habitom-haftalik", "Haftalık görünüm: dört alışkanlığın yedi günü"], ["habitom-yillik", "Yıllık ısı haritası, 78 aktif gün"], ["habitom-aylik-hedef", "Aylık hedef: Para Biriktir 3.000 / 3.000, tamamlandı"]]}, {"c": "Widget", "i": "widget", "h": "Ana ekrandan bak.", "d": "Günlük, haftalık, aylık ve yıllık takvim; uygulamayı açmadan.", "s": [["habitom-widget", "Ana ekranda Habitom widget’ları: yıllık takvim ve haftalık görünüm"]]}, {"c": "Zamanlayıcı", "i": "timer", "h": "Süre dolunca tik kendiliğinden.", "d": "Ders, meditasyon, odak: halka dolar, süre Dinamik Ada’da da akar.", "s": [["habitom-zamanlayici", "Meditasyon zamanlayıcısı yüzde 40’ta"]]}, {"c": "Hazır alışkanlıklar", "i": "spark", "h": "Ne ekleyeceğini düşünme.", "d": "100’den fazla hazır alışkanlık; hedefi ve simgesi yazılı gelir.", "s": [["habitom-sablonlar", "Hazır alışkanlıklar: Su İç, Spor Yap, Kitap Oku"]]}, {"c": "İstatistik ve kupalar", "i": "chart", "h": "41 gün, üst üste.", "d": "Seriler, haftalık çubuklar, her alışkanlığın kendi grafiği; puan ve kupalar.", "s": [["habitom-istatistik", "İstatistikler: 41 günlük aktif seri, bu ay yüzde 85"], ["habitom-basarilar-koyu", "Başarılar: 17.970 puan, 36 kupa"], ["habitom-detay", "Kitap Oku ayrıntısı: son 30 günün grafiği"]]}],
-    allTitle:'Habitom’da neler var?',
-    allSub:'Alışkanlığı küçük, görünür adımlara böler: bir dokunuş, bir sayı ya da birkaç dakika.',
-    all:[["today", "Üç takip biçimi", "Görev, sayaç ve zamanlayıcı.", "", "habitom-turler", "Yeni alışkanlık eklerken türünü seçersin. Görev tek dokunuşla biter. Sayaç bardak, sayfa ya da tekrar gibi bir miktarı sayar. Zamanlayıcı belirlediğin süreyi tutar. Hedef, birim, simge ve renk aynı ekranda."], ["spark", "100+ hazır alışkanlık", "Hedefi ve simgesiyle hazır gelir.", "", "habitom-sablonlar", "Su iç, kitap oku, spor yap, namaz, ders gibi alışkanlıklar hedefi, birimi ve simgesiyle hazır. Birini seçip olduğu gibi ekleyebilir ya da değiştirebilirsin."], ["flame", "Seri takibi", "Seri kırılsa da en iyi serin kalır.", "", "habitom-zincir", "Art arda tamamlanan günler takvimde birbirine bağlanır. Altta toplam gün, en iyi seri ve şu anki seri yazar. Bir gün kaçırsan bile en iyi serin silinmez."], ["cal", "Hafta, ay, yıl", "Takvim ve yıllık ısı haritası.", "", "habitom-yillik", "Haftalık görünümde bütün alışkanlıkların yedi günü yan yana. Aylık görünümde her biri kendi renginde takvim. Yıllık ısı haritasında bütün yıl tek ekranda."], ["timer", "Zamanlayıcı ve Dinamik Ada", "Süre kilit ekranında da akar.", "", "habitom-zamanlayici", "Süreli bir alışkanlığı başlatınca halka dolmaya başlar. Uygulamadan çıksan da süre kilit ekranında ve Dinamik Ada’da görünür; süre dolunca alışkanlık tamamlanır ve bildirim gelir."], ["widget", "Widget’lar", "Ana ekranda takvim.", "Premium", "habitom-widget", "Günlük, haftalık, aylık ve yıllık takvim widget’ları. Uygulamayı açmadan bugün neyi yaptığını, neyi atladığını görürsün."], ["bell", "Hatırlatıcılar", "Alışkanlık başına ayrı saat.", "Premium", "habitom-hatirlatici", "Her alışkanlık için ayrı saat. Ayrıca sabah, öğle, akşam ve gün sonu hatırlatıcıları; mesajını kendin yazarsın."], ["chart", "Ayrıntılı istatistik", "Başarı oranı ve grafikler.", "Premium", "habitom-istatistik", "Aktif seri, bu ayın başarı oranı, haftanın hangi günü daha iyi gittiğin. Her alışkanlığın kendi grafiği ve geçmişi."], ["trophy", "Puan ve kupalar", "Seriler puan kazandırır.", "Premium", "habitom-basarilar-koyu", "Tamamladığın günler ve seriler puan kazandırır; belirli eşiklerde kupa açılır."], ["cloud", "Yedekleme", "Yeni telefona taşı.", "Premium", "", "Kayıtların yalnızca telefonunda durur. Yedek alıp yeni telefonunda geri yükleyerek alışkanlıklarını ve geçmişini taşırsın."], ["moon", "Açık ve koyu tema", "Sistem ayarına uyar.", "", "habitom-bugun-koyu", "Uygulama telefonunun açık ya da koyu ayarına uyar; widget’lar da öyle."], ["lock", "Hesap yok, takip yok", "Kayıtlar iPhone’unda.", "", "", "Hesap açman gerekmez. Girdiğin her şey yalnızca iPhone’unda saklanır; reklam, analiz ya da izleme aracı yoktur."]],
-    note:'Premium etiketli özellikler abonelik ya da tek seferlik satın alma ister.'
-  },
-  daysgo:{
-    title:'Kaç gün kaldı?',
-    lede:'Bayrama, yıldönümüne, sınava. Ya da bir başlangıçtan bu yana geçen gün.',
-    href:'https://apps.apple.com/tr/app/id6742336109?ct=site-ana', cta:"DaysGo'yu App Store'dan indir",
-    plan:'Ücretsiz: 1 etkinlik. Sınırsız etkinlik, widget’lar, Dinamik Ada, hatırlatıcılar, PIN kilidi ve yedekleme Pro ile.',
-    f:[{"c": "Liste", "i": "list", "h": "Her önemli gün, kendi renginde.", "d": "Kart ya da iki sütunlu ızgara; her etkinliğin rengi ve simgesi.", "s": [["daysgo-liste", "Renkli kartlar: Ramazan Bayramı’na 92 gün", "daysgo-liste-koyu"], ["daysgo-izgara", "İki sütunlu ızgara"]]}, {"c": "Canlı sayım", "i": "live", "h": "Saniyesi saniyesine.", "d": "Gün, saat, dakika, saniye. Bayram tarihleri kendiliğinden gelir.", "s": [["daysgo-detay", "Ramazan Bayramı’na 91 gün 23 saat 59 dakika"]]}, {"c": "Widget ve Dinamik Ada", "i": "island", "h": "Uygulamayı açmadan bak.", "d": "Farklı boy widget’lar; kilit ekranında kalan gün ve ilerleme.", "s": [["daysgo-widget", "Ana ekran widget’ları (İngilizce)"], ["daysgo-island", "Dinamik Ada (İngilizce)"]]}, {"c": "Geri ya da ileri say", "i": "arrows", "h": "Geçen günleri de sayar.", "d": "Gelecek için kalan, geçmiş için geçen gün: sigarayı bıraktığın gün, spora başladığın gün.", "s": [["daysgo-yeni", "Yeni Etkinlik: Geri Say seçili"], ["daysgo-ileri", "İleri Say: Spor, 5 gün geçti"]]}],
-    allTitle:'DaysGo’da neler var?',
-    allSub:'Gelecek bir güne kalan süreyi ya da geçmiş bir günden bu yana geçeni sayar.',
-    all:[["arrows", "Geri ve ileri sayım", "Kalan ya da geçen gün.", "", "daysgo-ileri", "Gelecekteki bir gün için kalan süreyi sayar: bayram, sınav, düğün. Geçmişteki bir günden bu yana geçeni de sayar: sigarayı bıraktığın gün, spora başladığın gün."], ["live", "Saniye saniye", "Gün, saat, dakika, saniye.", "", "daysgo-detay", "Etkinliğe dokununca büyük sayaç açılır; gün, saat, dakika ve saniye canlı akar."], ["star", "Bayramlar kendiliğinden", "Tarih her yıl güncellenir.", "", "daysgo-liste", "Ramazan ve Kurban Bayramı gibi dini bayramların tarihi her yıl kendiliğinden hesaplanır; elle girmen gerekmez."], ["list", "Liste ve ızgara", "İki görünüm.", "", "daysgo-izgara", "Etkinliklerini büyük renkli kartlar ya da iki sütunlu ızgara olarak gör; önemli olanı en üste sabitle."], ["spark", "Etkinlik türleri", "Her türün rengi ve simgesi.", "", "daysgo-turler", "Doğum günü, yıldönümü, sınav, tatil, bayram, toplantı ve daha fazlası; her türün kendi rengi ve simgesi var. Kendi rengini ve simgeni seçmek Pro ile."], ["widget", "Widget’lar", "Farklı boy ve tasarımlar.", "Pro", "daysgo-widget", "Ana ekranda farklı boy ve tasarımlarda widget’lar; uygulamayı açmadan kalan günü görürsün. (Görsel İngilizce sürümden.)"], ["island", "Canlı Etkinlik ve Dinamik Ada", "Kilit ekranında kalan süre.", "Pro", "daysgo-island", "Seçtiğin etkinlik kilit ekranında ve Dinamik Ada’da durur; kalan süre ve ilerleme çubuğu görünür. (Görsel İngilizce sürümden.)"], ["watch", "Apple Watch", "Saatinde de kalan gün.", "", "", "Ücretsiz sürümde saatinde etkinlik listesi; Pro ile etkinlik ayrıntısı ve sabitleme."], ["bell", "Hatırlatıcılar", "Önemli günden önce bildirim.", "Pro", "daysgo-ayarlar", "Etkinlikten bir saat, bir gün ya da bir hafta önce; istersen her gün aynı saatte ya da kendi seçtiğin tarihlerde bildirim."], ["lock", "PIN kilidi", "Uygulamayı şifreyle kilitle.", "Pro", "daysgo-ayarlar", "Ayarlar → Güvenlik’ten uygulamaya şifre koyarsın; etkinliklerini yalnızca sen görürsün."], ["cloud", "Yedekleme ve dışa aktarma", "Yeni telefona taşı.", "Pro", "daysgo-ayarlar", "Etkinliklerini yedekle, yeni telefonda geri yükle ya da dışa aktar."], ["globe", "22 dil", "Türkçe dahil.", "", "", "Uygulama Türkçe dahil 22 dilde; dili uygulamanın içinden değiştirebilirsin."]],
-    note:'Pro etiketli özellikler yıllık abonelik ya da ömür boyu satın alma ister.'
-  }
-};
+var APPS={"habitom": {"title": "Don’t break the chain.", "lede": "One check a day. Line the checks up and you have a streak.", "href": "https://apps.apple.com/app/id6761863172?ct=site-home-en", "cta": "Download Habitom on the App Store", "plan": "Free: 3 habits with streak tracking. Unlimited habits, widgets, reminders, detailed stats and backups with Premium.", "f": [{"c": "Today", "i": "today", "h": "What’s on today?", "d": "One tap, a count or a timer: 8 glasses of water, 20 pages, a 30-minute run.", "s": [["habitom-bugun", "Today screen with the day’s habits", "habitom-bugun-koyu"], ["habitom-bugun-tamam", "End of the day: every habit checked"]]}, {"c": "Calendar and streaks", "i": "cal", "h": "Gaps stand out right away.", "d": "Week, month and year views. Days in a row link into a chain, and your best streak is never erased.", "s": [["habitom-zincir", "Monthly chain for one habit with its current streak"], ["habitom-haftalik", "Weekly view: seven days of every habit"], ["habitom-yillik", "Yearly heat map"], ["habitom-aylik-hedef", "Monthly total goal, completed"]]}, {"c": "Widgets", "i": "widget", "h": "Check it from the Home Screen.", "d": "Weekly, monthly and yearly calendars, without opening the app.", "s": [["habitom-widget", "Habitom widgets on the Home Screen: Yearly Calendar and a weekly Habit Calendar"]]}, {"c": "Timer", "i": "timer", "h": "The check lands when time is up.", "d": "Study, meditation, focus: the ring fills and the time also runs in the Dynamic Island.", "s": [["habitom-zamanlayici", "Meditation timer in progress"]]}, {"c": "Ready-made habits", "i": "spark", "h": "No need to think what to add.", "d": "More than 100 ready-made habits, each with a goal and an icon.", "s": [["habitom-sablonlar", "Ready-made habits: drink water, exercise, read"]]}, {"c": "Stats and trophies", "i": "chart", "h": "41 days in a row.", "d": "Streaks, weekly bars, a chart for every habit; points and trophies.", "s": [["habitom-istatistik", "Statistics: active streak and this month’s rate"], ["habitom-basarilar-koyu", "Achievements: points and trophies"], ["habitom-detay", "Habit detail: chart of the last 30 days"]]}], "allTitle": "What’s in Habitom?", "allSub": "It breaks a habit into small, visible steps: a tap, a number or a few minutes.", "all": [["today", "Three ways to track", "Task, counter and timer.", "", "habitom-turler", "Pick the type when you add a habit. A task is done with one tap. A counter counts an amount such as glasses, pages or reps. A timer keeps the time you set. Goal, unit, icon and color are on the same screen."], ["spark", "100+ ready-made habits", "Comes with a goal and an icon.", "", "habitom-sablonlar", "Drink water, read, exercise, pray, study and more, each with a goal, unit and icon. Add one as it is or change it first."], ["flame", "Streak tracking", "Your best streak stays even if you slip.", "", "habitom-zincir", "Days you complete in a row link together on the calendar. Total days, best streak and current streak are shown below. Miss a day and your best streak is still there."], ["cal", "Week, month, year", "Calendars and a yearly heat map.", "", "habitom-yillik", "The weekly view puts seven days of every habit side by side. The monthly view gives each habit a calendar in its own color. The yearly heat map shows the whole year on one screen."], ["timer", "Timer and Dynamic Island", "The time runs on the Lock Screen too.", "", "habitom-zamanlayici", "Start a timed habit and the ring begins to fill. Leave the app and the time still shows on the Lock Screen and in the Dynamic Island; when it is up, the habit is completed and you get a notification."], ["widget", "Widgets", "Calendars on the Home Screen.", "Premium", "habitom-widget", "Weekly, monthly and yearly calendar widgets. See what you did and what you skipped today without opening the app."], ["bell", "Reminders", "A separate time for each habit.", "Premium", "habitom-hatirlatici", "Set a time for each habit. There are also morning, noon, evening and end-of-day reminders, with a message you write yourself."], ["chart", "Detailed statistics", "Success rate and charts.", "Premium", "habitom-istatistik", "Active streak, this month’s success rate, which weekday goes best. Every habit has its own chart and history."], ["trophy", "Points and trophies", "Streaks earn points.", "Premium", "habitom-basarilar-koyu", "Completed days and streaks earn points; trophies unlock at set milestones."], ["cloud", "Backups", "Move to a new phone.", "Premium", "", "Your records stay only on your phone. Make a backup and restore it on a new phone to bring your habits and history along."], ["moon", "Light and dark", "Follows your system setting.", "", "habitom-bugun-koyu", "The app follows your iPhone’s light or dark setting, and so do the widgets."], ["lock", "No account, no tracking", "Your records stay on your iPhone.", "", "", "You don’t need an account. Everything you enter is stored only on your iPhone; there are no ads, analytics or tracking tools."]], "note": "Features marked Premium need a subscription or a one-time purchase."}, "daysgo": {"title": "How many days left?", "lede": "Until the holiday, the anniversary, the exam. Or the days since something began.", "href": "https://apps.apple.com/app/id6742336109?ct=site-home-en", "cta": "Download DaysGo on the App Store", "plan": "Free: 1 event. Unlimited events, widgets, Dynamic Island, reminders, PIN lock and backups with Pro.", "f": [{"c": "List", "i": "list", "h": "Every big day in its own color.", "d": "Cards or a two-column grid; each event has its color and icon.", "s": [["daysgo-liste", "Colorful event cards", "daysgo-liste-koyu"], ["daysgo-izgara", "Two-column grid"]]}, {"c": "Live countdown", "i": "live", "h": "Down to the second.", "d": "Days, hours, minutes, seconds; tap an event to open the big counter.", "s": [["daysgo-detay", "Event detail counting days, hours, minutes and seconds"]]}, {"c": "Widgets and Dynamic Island", "i": "island", "h": "See it without opening the app.", "d": "Widgets in several sizes; days left and progress on the Lock Screen.", "s": [["daysgo-widget", "Home Screen widgets"], ["daysgo-island", "Dynamic Island"]]}, {"c": "Count down or up", "i": "arrows", "h": "It counts the days behind you too.", "d": "Days left for the future, days passed for the past: the day you quit smoking, the day you started running.", "s": [["daysgo-yeni", "New Event with Count Down selected"], ["daysgo-ileri", "Count Up: days since starting"]]}], "allTitle": "What’s in DaysGo?", "allSub": "It counts the time left until a future day, or the time since a past one.", "all": [["arrows", "Count down and up", "Days left or days passed.", "", "daysgo-ileri", "It counts the time left until a future day: a holiday, an exam, a wedding. It also counts the time since a past day: the day you quit smoking, the day you started working out."], ["live", "Second by second", "Days, hours, minutes, seconds.", "", "daysgo-detay", "Tap an event and the big counter opens; days, hours, minutes and seconds tick live."], ["star", "Ready-made event types", "Birthday, exam, holiday…", "", "daysgo-liste", "43 ready-made types such as birthday, anniversary, exam, vacation and holiday, each with its own icon and color. Enter the date once and DaysGo does the counting."], ["list", "List and grid", "Two views.", "", "daysgo-izgara", "See your events as large colorful cards or a two-column grid, and pin the one that matters to the top."], ["spark", "Color and icon", "Each type has its own color.", "", "daysgo-turler", "Every event type comes with its own color and icon. Picking your own color and icon is part of Pro."], ["widget", "Widgets", "Several sizes and designs.", "Pro", "daysgo-widget", "Home Screen widgets in several sizes and designs; see the days left without opening the app."], ["island", "Live Activity and Dynamic Island", "Time left on the Lock Screen.", "Pro", "daysgo-island", "The event you choose stays on the Lock Screen and in the Dynamic Island, with the time left and a progress bar."], ["watch", "Apple Watch", "Days left on your wrist.", "", "", "The free version shows your event list on the watch; Pro adds event details and pinning."], ["bell", "Reminders", "A notification before the big day.", "Pro", "daysgo-ayarlar", "An hour, a day or a week before the event; or every day at the same time, or on dates you choose."], ["lock", "PIN lock", "Lock the app with a code.", "Pro", "daysgo-ayarlar", "Set a code under Settings → Security so only you can see your events."], ["cloud", "Backup and export", "Move to a new phone.", "Pro", "daysgo-ayarlar", "Back up your events, restore them on a new phone or export them."], ["globe", "22 languages", "English, Turkish and more.", "", "", "The app is available in 22 languages, and you can switch the language inside the app."]], "note": "Features marked Pro need a yearly subscription or a lifetime purchase."}};
+var T={"shot": "Screen %n: ", "one": "Single screen", "until": "days until %y.", "hab_c": "Don’t wait for New Year; start your chain today.", "dg_c": "DaysGo counts like this, down to the second.", "h": "hours", "m": "minutes", "s": "seconds", "aria_c": "%d days until %y", "screen": "%s screen", "more": {"habitom": "All Habitom features", "daysgo": "All DaysGo features"}};
 
 var root=document.documentElement, view=document.getElementById('view'), track=document.getElementById('track'),
     dotsEl=document.getElementById('dots'), chipsEl=document.getElementById('chips');
@@ -423,13 +409,13 @@ function pick(i,fromChip,atEnd){
       im.src=src(s); im.alt=s[1]; track.appendChild(im);
       if(f.s.length>1){
         var b=document.createElement('button'); b.type='button';
-        b.setAttribute('aria-label',(j+1)+'. ekran: '+s[1]);
+        b.setAttribute('aria-label',T.shot.replace('%n',j+1)+s[1]);
         b.addEventListener('click',function(){goShot(j)});
         dotsEl.appendChild(b);
       }
     });
     if(f.s.length>1){var n=document.createElement('span');n.className='count';dotsEl.appendChild(n)}
-    else{var o=document.createElement('span');o.className='solo';o.textContent='Tek ekran';dotsEl.appendChild(o)}
+    else{var o=document.createElement('span');o.className='solo';o.textContent=T.one;dotsEl.appendChild(o)}
     cur.j=atEnd?f.s.length-1:0; place(false); showDots();
     view.classList.remove('swap');
   }
@@ -456,7 +442,7 @@ var COUNTERS={
   habitom:function(box,L){
     var m='';for(var k=0;k<12;k++)m+='<i></i>';
     box.innerHTML='<span class="num">'+L.dayCeil+'</span><div class="chain" aria-hidden="true">'+m+'</div>'+
-      '<p class="c-label"><b>gün sonra '+nextYear+'.</b> Yılbaşını bekleme; zincire bugün başla.</p>';
+      '<p class="c-label"><b>'+T.until.replace('%y',nextYear)+'</b> '+T.hab_c+'</p>';
     roll(box.querySelector('.num'),L.dayCeil,365,1200);
     var cells=box.querySelectorAll('.chain i');
     cells.forEach(function(c,k){
@@ -465,8 +451,8 @@ var COUNTERS={
     });
   },
   daysgo:function(box,L){
-    box.innerHTML='<span class="num">'+L.days+'</span><div class="hms" aria-hidden="true"><span><b class="h">'+pad(L.h)+'</b><small>saat</small></span><span><b class="m">'+pad(L.m)+'</b><small>dakika</small></span><span><b class="s">'+pad(L.s)+'</b><small>saniye</small></span></div>'+
-      '<p class="c-label"><b>gün sonra '+nextYear+'.</b> DaysGo saniyesine kadar böyle sayar.</p>';
+    box.innerHTML='<span class="num">'+L.days+'</span><div class="hms" aria-hidden="true"><span><b class="h">'+pad(L.h)+'</b><small>'+T.h+'</small></span><span><b class="m">'+pad(L.m)+'</b><small>'+T.m+'</small></span><span><b class="s">'+pad(L.s)+'</b><small>'+T.s+'</small></span></div>'+
+      '<p class="c-label"><b>'+T.until.replace('%y',nextYear)+'</b> '+T.dg_c+'</p>';
     roll(box.querySelector('.num'),L.days,365,1200);
     var h=box.querySelector('.h'),m=box.querySelector('.m'),s=box.querySelector('.s'),n=box.querySelector('.num');
     timers.push(setInterval(function(){var X=left();h.textContent=pad(X.h);m.textContent=pad(X.m);s.textContent=pad(X.s);if(+n.textContent!==X.days&&!n.dataset.rolling)n.textContent=X.days},1000));
@@ -475,7 +461,7 @@ var COUNTERS={
 function runCounter(app){
   stopCounter();
   var box=document.getElementById('counter'), L=left();
-  box.setAttribute('aria-label',nextYear+' yılına '+L.dayCeil+' gün');
+  box.setAttribute('aria-label',T.aria_c.replace('%y',nextYear).replace('%d',L.dayCeil));
   COUNTERS[app](box,L);
 }
 
@@ -483,7 +469,7 @@ function load(app){
   var a=APPS[app]; cur.app=app;
   document.body.dataset.app=app;
   set('title',a.title); set('lede',a.lede); set('cta-text',a.cta); set('plan',a.plan);
-  var more=document.getElementById('more-app'); more.href=app+'/'; more.textContent=(({habitom:'Habitom’un',daysgo:'DaysGo’nun'})[app]+' bütün özellikleri')+' →';
+  var more=document.getElementById('more-app'); more.href=app+'/'; more.textContent=T.more[app]+' →';
   var cta=document.getElementById('cta');
   if(a.href){cta.href=a.href;cta.classList.remove('soon');cta.removeAttribute('aria-disabled');cta.removeAttribute('tabindex')}
   else{cta.removeAttribute('href');cta.classList.add('soon');cta.setAttribute('aria-disabled','true')}
@@ -531,9 +517,9 @@ function fillSheet(k){
   var tg=document.getElementById('sh-tag'); tg.textContent=x[3]||''; tg.hidden=!x[3];
   set('sh-n',(k+1)+' / '+all.length);
   if(x[4]){
-    var s=[x[4],x[1]+' ekranı',x[6]];
+    var s=[x[4],T.screen.replace('%s',x[1]),x[6]];
     pic.innerHTML='<div class="frame"><img alt="" width="600" height="1304"></div>';
-    var im=pic.querySelector('img'); im.src=src(s); im.alt=x[1]+' ekranı';
+    var im=pic.querySelector('img'); im.src=src(s); im.alt=s[1];
   } else pic.innerHTML='<div class="noimg">'+svg(x[0])+'</div>';
 }
 function openSheet(k){

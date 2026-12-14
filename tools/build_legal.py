@@ -3,6 +3,9 @@
 
 Edit the texts below and run:  python3 tools/build_legal.py
 Pages are written to website/legal/.
+
+DİKKAT: legal/*.html bu betikten sonra elle iyileştirildi (koyu tema, yazı tipi, canonical,
+açıklama). Betiği yeniden çalıştırmak bunları siler; metin değişikliğini doğrudan HTML dosyalarında yap.
 """
 import html, os
 
@@ -59,31 +62,7 @@ APPS = {
         },
         "paid": True,
     },
-    "tartio": {
-        "name": "Tartio",
-        "email": "support@serverdogan.com",
-        "icon": "../assets/tartio-icon.png",
-        "store": None,
-        "data": {
-            "tr": ["Kilo kayıtların, boy ve vücut ölçülerin, hedeflerin, öğün, su ve oruç kayıtların, isteğe bağlı olarak öğünlere eklediğin fotoğraflar ve uygulama tercihlerin."],
-            "en": ["Your weight entries, height and body measurements, goals, meal, water and fasting records, photos you choose to attach to meals, and app preferences."],
-        },
-        "features": {
-            "tr": [
-                "Fotoğraftan kalori tahmini cihazında çalışır. Fotoğraflar bir sunucuya gönderilmez.",
-                "Kayıtlı yiyeceklerinde olmayan bir ürünün barkodunu okuttuğunda, ürün bilgisini bulmak için yalnızca barkod numarası Open Food Facts'e (openfoodfacts.org) gönderilir. Hesap, öğün, kilo veya cihaz kimliği gönderilmez. Bu aramayı Ayarlar → Ürün veritabanı bölümünden kapatabilirsin.",
-                "Hatırlatmalar cihazında planlanan yerel bildirimlerdir. Verilerini Ayarlar → Verilerini dışa aktar ile CSV olarak alabilirsin.",
-                "Tartio tıbbi bir cihaz değildir ve tıbbi tavsiye vermez. Sağlıkla ilgili kararlar için bir uzmana danış.",
-            ],
-            "en": [
-                "Calorie estimates from photos run on your device. Photos are not sent to a server.",
-                "When you scan the barcode of a product that is not in your saved foods, only the barcode number is sent to Open Food Facts (openfoodfacts.org) to look up the product. No account, meal, weight or device identifier is sent. You can turn this lookup off in Settings → Product database.",
-                "Reminders are local notifications scheduled on your device. You can export your data as CSV from Settings → Export your data.",
-                "Tartio is not a medical device and does not give medical advice. Talk to a professional for health decisions.",
-            ],
-        },
-        "paid": False,
-    },
+    # Tartio yayına girince geri eklenecek (commit 9b04def).
 }
 
 T = {
@@ -254,10 +233,13 @@ html[lang=tr] footer [data-l=tr],html[lang=en] footer [data-l=en]{display:inline
 """
 
 SCRIPT = """<script>
-(function(){var l;try{l=localStorage.getItem("lang")}catch(e){}
-if(!l)l=(navigator.language||"").toLowerCase().indexOf("tr")===0?"tr":"en";
-var b=document.getElementById("lang");function set(x){l=x;document.documentElement.lang=x;b.textContent=x==="tr"?"EN":"TR"}
-set(l);b.onclick=function(){set(l==="tr"?"en":"tr");try{localStorage.setItem("lang",l)}catch(e){}}})();
+// Dil: kayıtlı seçim ('dil', sitenin geri kalanıyla ortak), yoksa Türkiye saat dilimi ya da Türkçe tarayıcı -> Türkçe, diğerleri İngilizce.
+(function(){var l;try{l=localStorage.getItem("dil")}catch(e){}
+if(!l){var z="";try{z=Intl.DateTimeFormat().resolvedOptions().timeZone||""}catch(e){}
+var n=((navigator.languages&&navigator.languages[0])||navigator.language||"").toLowerCase();
+l=(z==="Europe/Istanbul"||z==="Asia/Istanbul"||n.slice(0,2)==="tr")?"tr":"en"}
+var b=document.getElementById("lang");function set(x){l=x;document.documentElement.lang=x;b.textContent=x==="tr"?"English":"Türkçe"}
+set(l);b.onclick=function(){set(l==="tr"?"en":"tr");try{localStorage.setItem("dil",l)}catch(e){}}})();
 </script>"""
 
 
@@ -287,7 +269,7 @@ def page(fname, title_tr, title_en, blocks_tr, blocks_en, app=None, dated=True):
 </head>
 <body>
 <div class="wrap">
-<nav><a href="../index.html">{OWNER}'ın iOS uygulamaları</a><button class="lang" id="lang">EN</button></nav>
+<nav><a href="../index.html">Beyusoft</a><button class="lang" id="lang">English</button></nav>
 {block("tr", title_tr, blocks_tr)}
 {block("en", title_en, blocks_en)}
 <footer><a href="../index.html"><span data-l="tr">Ana sayfa</span><span data-l="en">Home</span></a><a href="support.html"><span data-l="tr">Destek</span><span data-l="en">Support</span></a><span>© 2026 {OWNER}</span></footer>
